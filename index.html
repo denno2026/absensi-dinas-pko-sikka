@@ -5,6 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Absensi Online Dinas PKO Kab. Sikka</title>
   <style>
+    :root {
+      --navy: #0f3d68;
+      --blue: #1d4ed8;
+      --blue-dark: #1e3a8a;
+      --blue-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --emerald: #059669;
+      --amber: #d97706;
+      --rose: #dc2626;
+    }
+
     * {
       box-sizing: border-box;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -16,8 +32,8 @@
       padding: 0;
       width: 100%;
       min-height: 100dvh;
-      background: #e2e8f0;
-      color: #1e293b;
+      background: radial-gradient(circle at top, #dbeafe 0%, #e2e8f0 55%, #cbd5e1 100%);
+      color: var(--slate-900);
       overflow-x: hidden;
     }
 
@@ -33,61 +49,106 @@
 
     @media (min-width: 520px) {
       body {
-        padding: 16px 0;
+        padding: 20px 16px;
       }
       .app-container {
-        min-height: calc(100dvh - 32px);
-        border-radius: 16px;
+        min-height: auto;
+        border-radius: 18px;
         overflow: hidden;
-        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+        border: 1px solid rgba(15, 61, 104, 0.12);
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
       }
     }
 
     .header {
-      background: linear-gradient(135deg, #0f4c81, #1d4ed8);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
       color: #ffffff;
-      padding: 16px;
+      padding: 20px 18px 18px;
       text-align: center;
+      position: relative;
+    }
+
+    .header-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
     }
 
     .header h2 {
       margin: 0;
-      font-size: clamp(16px, 4.5vw, 19px);
-      letter-spacing: 0.3px;
+      font-size: clamp(17px, 4.8vw, 20px);
+      font-weight: 700;
+      letter-spacing: 0.4px;
     }
 
     .header p {
-      margin: 4px 0 0;
-      font-size: clamp(11px, 3vw, 12.5px);
+      margin: 5px 0 0;
+      font-size: clamp(11.5px, 3vw, 12.5px);
       opacity: 0.92;
+    }
+
+    .jam-wita {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #dbeafe;
+      background: rgba(15, 23, 42, 0.25);
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 8px;
     }
 
     .tabs {
       display: flex;
-      border-bottom: 1px solid #e2e8f0;
-      background: #f8fafc;
+      gap: 6px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      background: var(--slate-50);
     }
 
     .tab {
       flex: 1;
-      padding: 13px 8px;
+      padding: 10px 6px;
       text-align: center;
       cursor: pointer;
       font-weight: 600;
-      font-size: 14px;
-      color: #64748b;
-      border-bottom: 3px solid transparent;
+      font-size: 13px;
+      color: var(--slate-500);
+      border-radius: 10px;
+      transition: all 0.18s ease;
+    }
+
+    .tab:hover {
+      background: var(--slate-100);
+      color: var(--slate-900);
     }
 
     .tab.active {
-      color: #1d4ed8;
-      background: #ffffff;
-      border-bottom-color: #1d4ed8;
+      color: #ffffff;
+      background: var(--blue);
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.24);
     }
 
     .content {
-      padding: 16px;
+      padding: 18px 16px 22px;
       flex: 1;
+    }
+
+    .section-intro {
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      color: var(--blue-dark);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin-bottom: 16px;
     }
 
     .form-group {
@@ -96,32 +157,50 @@
 
     label {
       display: block;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       margin-bottom: 6px;
-      color: #334155;
+      color: var(--slate-700);
+      letter-spacing: 0.2px;
     }
 
     input, select {
       width: 100%;
-      padding: 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 16px;
+      padding: 12px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      font-size: 15px;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
       background: #ffffff;
-      color: #0f172a;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
     }
 
     button {
       width: 100%;
-      padding: 13px;
+      padding: 13px 14px;
       border: none;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 600;
+      border-radius: 11px;
+      font-size: 14.5px;
+      font-weight: 700;
       cursor: pointer;
       margin-top: 8px;
       touch-action: manipulation;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    button:hover:not(:disabled) {
+      filter: brightness(0.96);
     }
 
     button:disabled {
@@ -130,15 +209,15 @@
       cursor: not-allowed;
     }
 
-    .btn-primary { background: #1d4ed8; color: #fff; }
-    .btn-success { background: #059669; color: #fff; }
-    .btn-warning { background: #d97706; color: #fff; }
-    .btn-dark    { background: #334155; color: #fff; }
-    .btn-danger  { background: #dc2626; color: #fff; margin-top: 20px; }
+    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: #fff; box-shadow: 0 6px 14px rgba(29, 78, 216, 0.22); }
+    .btn-success { background: var(--emerald); color: #fff; box-shadow: 0 6px 14px rgba(5, 150, 105, 0.2); }
+    .btn-warning { background: var(--amber); color: #fff; }
+    .btn-dark    { background: var(--slate-700); color: #fff; }
+    .btn-danger  { background: var(--rose); color: #fff; margin-top: 20px; }
 
     .card-profil {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
       border-radius: 12px;
       padding: 14px;
       margin-bottom: 14px;
@@ -147,7 +226,7 @@
     .card-profil h3 {
       margin: 8px 0 4px;
       font-size: 16px;
-      color: #0f172a;
+      color: var(--slate-900);
       word-break: break-word;
     }
 
@@ -164,9 +243,10 @@
     }
 
     .alert {
-      padding: 12px;
-      border-radius: 10px;
+      padding: 12px 14px;
+      border-radius: 11px;
       font-size: 13px;
+      font-weight: 500;
       margin: 12px 16px 0;
       display: none;
       line-height: 1.45;
@@ -176,25 +256,34 @@
     .alert-success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
 
     .status-box {
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 10px 12px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 11px;
+      padding: 12px 13px;
       font-size: 12.5px;
       margin-bottom: 14px;
-      line-height: 1.5;
+      line-height: 1.55;
       word-break: break-word;
     }
 
-    .radius-ok { color: #059669; font-weight: 700; }
-    .radius-out { color: #dc2626; font-weight: 700; }
+    .auth-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--slate-200);
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--slate-500);
+    }
+
+    .radius-ok { color: var(--emerald); font-weight: 700; }
+    .radius-out { color: var(--rose); font-weight: 700; }
 
     .camera-box {
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
       max-height: 300px;
-      background: #0f172a;
+      background: var(--slate-900);
       border-radius: 12px;
       overflow: hidden;
       margin-bottom: 10px;
@@ -218,8 +307,10 @@
 
 <div class="app-container">
   <div class="header">
+    <div class="header-pill">SISTEM KEHADIRAN RESMI</div>
     <h2>E-ABSENSI DINAS PKO</h2>
     <p>Pemerintah Kabupaten Sikka • PAUD • SD • SMP • Dinas</p>
+    <div class="jam-wita" id="jamWita">Memuat waktu WITA...</div>
   </div>
 
   <!-- NOTIFIKASI -->
@@ -235,6 +326,9 @@
 
     <!-- FORM LOGIN -->
     <div id="formLogin" class="content">
+      <div class="section-intro">
+        Masuk menggunakan <b>NIK/NIP</b>, <b>Jenis Pegawai</b>, dan kata sandi akun yang sudah diaktivasi.
+      </div>
       <div class="form-group">
         <label>NIK / NIP</label>
         <input type="text" id="loginNik" placeholder="Masukkan 16 digit NIK atau 18 digit NIP">
@@ -258,13 +352,14 @@
         <input type="password" id="loginPass" placeholder="Masukkan kata sandi">
       </div>
       <button type="button" class="btn-primary" onclick="handleLogin()">Masuk ke Sistem Absensi</button>
+      <div class="auth-footer">Dinas Pendidikan, Kepemudaan dan Olahraga Kab. Sikka</div>
     </div>
 
     <!-- FORM REGISTRASI -->
     <div id="formReg" class="content hidden">
-      <p style="font-size:12.5px; color:#475569; margin-top:0; line-height:1.45;">
+      <div class="section-intro">
         Aktivasi akun menggunakan <b>NIK/NIP</b> dan <b>Jenis Pegawai</b> yang terdaftar pada database Dinas PKO Kab. Sikka.
-      </p>
+      </div>
       <div class="form-group">
         <label>NIK / NIP</label>
         <input type="text" id="regNik" placeholder="Masukkan NIK atau NIP">
@@ -288,13 +383,14 @@
         <input type="password" id="regPass" placeholder="Minimal 6 karakter">
       </div>
       <button type="button" class="btn-success" onclick="handleRegister()">Verifikasi & Aktifkan Akun</button>
+      <div class="auth-footer">Pastikan NIK/NIP & Jenis Pegawai sesuai data master</div>
     </div>
 
     <!-- FORM ADMIN -->
     <div id="formAdmin" class="content hidden">
-      <p style="font-size:12.5px; color:#475569; margin-top:0; line-height:1.45;">
+      <div class="section-intro">
         Panel khusus Admin Dinas PKO untuk pantauan rekap kehadiran dan pembuatan <b>SPTJM</b> (format <code>MM-YYYY</code>, contoh: <code>12-2026</code>).
-      </p>
+      </div>
       <div class="form-group">
         <label>Kode PIN Admin</label>
         <input type="password" id="adminPin" placeholder="Masukkan PIN Admin">
@@ -309,6 +405,7 @@
       <div id="adminHasil" class="status-box" style="margin-top:14px;">
         Masukkan <b>Kode PIN Admin</b> lalu klik <b>Muat Rekap & Arsip SPTJM</b>.
       </div>
+      <div class="auth-footer">Akses terbatas Admin Dinas PKO Kab. Sikka</div>
     </div>
   </div>
 
@@ -355,7 +452,7 @@
       <button type="button" class="btn-warning" id="btnPulang" disabled onclick="kirimAbsen('PULANG')">🏠 Absen Pulang</button>
     </div>
 
-     <!-- MENU LAPOR ABSEN (UNTUK STATUS IZIN, SAKIT, DINAS LUAR) -->
+    <!-- MENU LAPOR ABSEN (UNTUK STATUS IZIN, SAKIT, DINAS LUAR) -->
     <div id="menuLaporAbsen" class="hidden" style="margin-top:14px;">
       <div class="form-group">
         <label>Keterangan (Wajib untuk Izin / Sakit / Dinas Luar)</label>
@@ -372,7 +469,7 @@
   // GANTI URL DI BAWAH INI DENGAN LINK WEB APP APPS SCRIPT ANDA (.../exec)
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMFhe-q2EzsSwFCKIeoYjm72ZiBbgOqOjLU9ujcIMfka4HAoOZza0-cBpG5tnAXYcWCg/exec';
 
- let currentUser = null;
+  let currentUser = null;
   let userLat = null;
   let userLng = null;
   let jarakMeter = null;
@@ -380,6 +477,28 @@
   let fotoBase64 = null;
   let mediaStream = null;
   let watchId = null;
+
+  function updateJamWita() {
+    const el = document.getElementById('jamWita');
+    if (!el) return;
+    const now = new Date();
+    const tgl = now.toLocaleDateString('id-ID', {
+      timeZone: 'Asia/Makassar',
+      weekday: 'short',
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    });
+    const jam = now.toLocaleTimeString('id-ID', {
+      timeZone: 'Asia/Makassar',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
+    el.textContent = '🕒 ' + tgl + ' • ' + jam + ' WITA';
+  }
+  updateJamWita();
+  setInterval(updateJamWita, 1000);
 
   function panggilServer(action, payload = {}) {
     return fetch(APPS_SCRIPT_URL, {
