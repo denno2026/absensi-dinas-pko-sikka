@@ -370,9 +370,9 @@
 
 <script>
   // GANTI URL DI BAWAH INI DENGAN LINK WEB APP APPS SCRIPT ANDA (.../exec)
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/https://script.google.com/macros/s/AKfycbwMFhe-q2EzsSwFCKIeoYjm72ZiBbgOqOjLU9ujcIMfka4HAoOZza0-cBpG5tnAXYcWCg/exec';
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMFhe-q2EzsSwFCKIeoYjm72ZiBbgOqOjLU9ujcIMfka4HAoOZza0-cBpG5tnAXYcWCg/exec';
 
-  let currentUser = null;
+ let currentUser = null;
   let userLat = null;
   let userLng = null;
   let jarakMeter = null;
@@ -384,9 +384,12 @@
   function panggilServer(action, payload = {}) {
     return fetch(APPS_SCRIPT_URL, {
       method: 'POST',
+      redirect: 'follow',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action, ...payload })
-    }).then(r => r.json());
+    })
+      .then(r => r.text())
+      .then(txt => JSON.parse(txt));
   }
 
   function showAlert(msg, type) {
