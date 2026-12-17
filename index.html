@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Absensi Online Dinas PKO Kab. Sikka</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background: #e2e8f0;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 16px 0;
+      }
+      .app-container {
+        min-height: calc(100dvh - 32px);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+      }
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0f4c81, #1d4ed8);
+      color: #ffffff;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .header h2 {
+      margin: 0;
+      font-size: clamp(16px, 4.5vw, 19px);
+      letter-spacing: 0.3px;
+    }
+
+    .header p {
+      margin: 4px 0 0;
+      font-size: clamp(11px, 3vw, 12.5px);
+      opacity: 0.92;
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 13px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      color: #64748b;
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab.active {
+      color: #1d4ed8;
+      background: #ffffff;
+      border-bottom-color: #1d4ed8;
+    }
+
+    .content {
+      padding: 16px;
+      flex: 1;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      touch-action: manipulation;
+    }
+
+    button:disabled {
+      background: #94a3b8 !important;
+      color: #f8fafc;
+      cursor: not-allowed;
+    }
+
+    .btn-primary { background: #1d4ed8; color: #fff; }
+    .btn-success { background: #059669; color: #fff; }
+    .btn-warning { background: #d97706; color: #fff; }
+    .btn-dark    { background: #334155; color: #fff; }
+    .btn-danger  { background: #dc2626; color: #fff; margin-top: 20px; }
+
+    .card-profil {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card-profil h3 {
+      margin: 8px 0 4px;
+      font-size: 16px;
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+
+    .alert {
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin: 12px 16px 0;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .alert-success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+
+    .status-box {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .radius-ok { color: #059669; font-weight: 700; }
+    .radius-out { color: #dc2626; font-weight: 700; }
+
+    .camera-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 300px;
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    video, canvas, img.preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    video.mirror {
+      transform: scaleX(-1);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="header">
+    <h2>E-ABSENSI DINAS PKO</h2>
+    <p>Pemerintah Kabupaten Sikka • PAUD • SD • SMP • Dinas</p>
+  </div>
+
+  <!-- NOTIFIKASI -->
+  <div id="alertBox" class="alert"></div>
+
+  <!-- HALAMAN AUTH (LOGIN, REGISTRASI & ADMIN) -->
+  <div id="authSection">
+    <div class="tabs">
+      <div class="tab active" id="tabLogin" onclick="switchTab('login')">Login Absen</div>
+      <div class="tab" id="tabReg" onclick="switchTab('reg')">Aktivasi Akun</div>
+      <div class="tab" id="tabAdmin" onclick="switchTab('admin')">Admin Dinas</div>
+    </div>
+
+    <!-- FORM LOGIN -->
+    <div id="formLogin" class="content">
+      <div class="form-group">
+        <label>NIK / NIP</label>
+        <input type="text" id="loginNik" placeholder="Masukkan 16 digit NIK atau 18 digit NIP">
+      </div>
+      <div class="form-group">
+        <label>Jenis Pegawai (Kunci Login)</label>
+        <select id="loginJenis">
+          <option value="">-- Pilih Jenis Pegawai --</option>
+          <option value="Pegawai Dinas PKO">Pegawai Dinas PKO</option>
+          <option value="ASN Guru">ASN Guru</option>
+          <option value="ASN PPPK">ASN PPPK</option>
+          <option value="PPP-PW">PPP-PW</option>
+          <option value="ASN Tendik">ASN Tendik</option>
+          <option value="Guru Honor">Guru Honor</option>
+          <option value="PPPK Teknis">PPPK Teknis</option>
+          <option value="Tendik Honor">Tendik Honor</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Kata Sandi</label>
+        <input type="password" id="loginPass" placeholder="Masukkan kata sandi">
+      </div>
+      <button type="button" class="btn-primary" onclick="handleLogin()">Masuk ke Sistem Absensi</button>
+    </div>
+
+    <!-- FORM REGISTRASI -->
+    <div id="formReg" class="content hidden">
+      <p style="font-size:12.5px; color:#475569; margin-top:0; line-height:1.45;">
+        Aktivasi akun menggunakan <b>NIK/NIP</b> dan <b>Jenis Pegawai</b> yang terdaftar pada database Dinas PKO Kab. Sikka.
+      </p>
+      <div class="form-group">
+        <label>NIK / NIP</label>
+        <input type="text" id="regNik" placeholder="Masukkan NIK atau NIP">
+      </div>
+      <div class="form-group">
+        <label>Jenis Pegawai</label>
+        <select id="regJenis">
+          <option value="">-- Pilih Jenis Pegawai --</option>
+          <option value="Pegawai Dinas PKO">Pegawai Dinas PKO</option>
+          <option value="ASN Guru">ASN Guru</option>
+          <option value="ASN PPPK">ASN PPPK</option>
+          <option value="PPP-PW">PPP-PW</option>
+          <option value="ASN Tendik">ASN Tendik</option>
+          <option value="Guru Honor">Guru Honor</option>
+          <option value="PPPK Teknis">PPPK Teknis</option>
+          <option value="Tendik Honor">Tendik Honor</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Buat Kata Sandi Baru</label>
+        <input type="password" id="regPass" placeholder="Minimal 6 karakter">
+      </div>
+      <button type="button" class="btn-success" onclick="handleRegister()">Verifikasi & Aktifkan Akun</button>
+    </div>
+
+    <!-- FORM ADMIN -->
+    <div id="formAdmin" class="content hidden">
+      <p style="font-size:12.5px; color:#475569; margin-top:0; line-height:1.45;">
+        Panel khusus Admin Dinas PKO untuk pantauan rekap kehadiran dan pembuatan <b>SPTJM</b> (format <code>MM-YYYY</code>, contoh: <code>12-2026</code>).
+      </p>
+      <div class="form-group">
+        <label>Kode PIN Admin</label>
+        <input type="password" id="adminPin" placeholder="Masukkan PIN Admin">
+      </div>
+      <div class="form-group">
+        <label>Periode Bulan-Tahun</label>
+        <input type="text" id="adminBulan" placeholder="Contoh: 12-2026 (kosongkan = bulan ini)">
+      </div>
+      <button type="button" class="btn-primary" onclick="muatDataAdmin()">📊 Muat Rekap & Arsip SPTJM</button>
+      <button type="button" class="btn-warning" onclick="prosesSPTJMWeb()">📄 Generate SPTJM Periode Ini</button>
+
+      <div id="adminHasil" class="status-box" style="margin-top:14px;">
+        Masukkan <b>Kode PIN Admin</b> lalu klik <b>Muat Rekap & Arsip SPTJM</b>.
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN UTAMA ABSENSI -->
+  <div id="absenSection" class="content hidden">
+    <div class="card-profil">
+      <span class="badge" id="pJenjang">-</span>
+      <span class="badge" id="pJenis" style="background:#e0e7ff; color:#3730a3;">-</span>
+      <h3 id="pNama">Nama Pegawai</h3>
+      <div style="font-size:13px; color:#475569;" id="pNik">NIK/NIP: -</div>
+      <div style="font-size:13px; font-weight:600; color:#0f4c81; margin-top:4px;" id="pUnit">Unit Kerja: -</div>
+    </div>
+
+    <div class="form-group">
+      <label>Status Kehadiran Hari Ini</label>
+      <select id="statusKehadiran" onchange="onStatusKehadiranChange()">
+        <option value="Hadir">Hadir</option>
+        <option value="Izin">Izin</option>
+        <option value="Sakit">Sakit</option>
+        <option value="Dinas Luar">Dinas Luar</option>
+      </select>
+    </div>
+
+    <div class="status-box" id="gpsStatus">
+      📍 Memeriksa titik lokasi GPS dan radius unit kerja...
+    </div>
+
+    <!-- BLOK KAMERA SELFIE LANGSUNG (HANYA UNTUK STATUS HADIR) -->
+    <div id="blokKameraSelfie">
+      <label>1. Foto Selfie Kamera Langsung (Wajib Sebelum Absen)</label>
+      <div class="camera-box">
+        <video id="videoCam" class="mirror" autoplay playsinline muted></video>
+        <canvas id="canvasFoto" class="hidden"></canvas>
+        <img id="imgPreview" class="preview-img hidden" alt="Hasil Selfie">
+      </div>
+      <button type="button" class="btn-dark" id="btnAmbilFoto" disabled onclick="ambilFotoSelfie()">📸 Ambil Foto Selfie</button>
+      <button type="button" class="btn-primary hidden" id="btnUlangFoto" onclick="bukaKamera()">🔄 Foto Ulang</button>
+    </div>
+
+    <!-- MENU ABSEN MASUK & PULANG (UNTUK STATUS HADIR) -->
+    <div id="menuAbsenHadir" style="margin-top:14px;">
+      <label>2. Kirim Absensi (Aktif Setelah Foto Selfie & Radius Sesuai)</label>
+      <button type="button" class="btn-success" id="btnMasuk" disabled onclick="kirimAbsen('MASUK')">✅ Absen Masuk</button>
+      <button type="button" class="btn-warning" id="btnPulang" disabled onclick="kirimAbsen('PULANG')">🏠 Absen Pulang</button>
+    </div>
+
+     <!-- MENU LAPOR ABSEN (UNTUK STATUS IZIN, SAKIT, DINAS LUAR) -->
+    <div id="menuLaporAbsen" class="hidden" style="margin-top:14px;">
+      <div class="form-group">
+        <label>Keterangan (Wajib untuk Izin / Sakit / Dinas Luar)</label>
+        <input type="text" id="keteranganNonHadir" placeholder="Contoh: Surat tugas ke Maumere / Sakit demam / Keperluan keluarga">
+      </div>
+      <button type="button" class="btn-primary" id="btnLaporAbsen" onclick="kirimAbsen('LAPOR')">📝 Lapor Absen</button>
+    </div>
+
+    <button type="button" class="btn-danger" onclick="logout()">Keluar Akun</button>
+  </div>
+</div>
+
+<script>
+  // GANTI URL DI BAWAH INI DENGAN LINK WEB APP APPS SCRIPT ANDA (.../exec)
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/https://script.google.com/macros/s/AKfycbwMFhe-q2EzsSwFCKIeoYjm72ZiBbgOqOjLU9ujcIMfka4HAoOZza0-cBpG5tnAXYcWCg/exec';
+
+  let currentUser = null;
+  let userLat = null;
+  let userLng = null;
+  let jarakMeter = null;
+  let dalamRadius = false;
+  let fotoBase64 = null;
+  let mediaStream = null;
+  let watchId = null;
+
+  function panggilServer(action, payload = {}) {
+    return fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action, ...payload })
+    }).then(r => r.json());
+  }
+
+  function showAlert(msg, type) {
+    const box = document.getElementById('alertBox');
+    box.textContent = msg;
+    box.className = 'alert ' + (type === 'success' ? 'alert-success' : 'alert-error');
+    box.style.display = 'block';
+  }
+
+  function switchTab(tab) {
+    document.getElementById('alertBox').style.display = 'none';
+    document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+    document.getElementById('tabReg').classList.toggle('active', tab === 'reg');
+    document.getElementById('tabAdmin').classList.toggle('active', tab === 'admin');
+    document.getElementById('formLogin').classList.toggle('hidden', tab !== 'login');
+    document.getElementById('formReg').classList.toggle('hidden', tab !== 'reg');
+    document.getElementById('formAdmin').classList.toggle('hidden', tab !== 'admin');
+  }
+
+  function handleRegister() {
+    const nik = document.getElementById('regNik').value;
+    const jenisPegawai = document.getElementById('regJenis').value;
+    const password = document.getElementById('regPass').value;
+
+    if (!nik || !jenisPegawai || password.length < 6) {
+      return showAlert('Lengkapi NIK/NIP, Jenis Pegawai, dan Password minimal 6 karakter.', 'error');
+    }
+
+    panggilServer('register', { nik, jenisPegawai, password })
+      .then(res => {
+        showAlert(res.message, res.status);
+        if (res.status === 'success') switchTab('login');
+      })
+      .catch(() => showAlert('Gagal menghubungi server absensi.', 'error'));
+  }
+
+  function handleLogin() {
+    const nik = document.getElementById('loginNik').value;
+    const jenisPegawai = document.getElementById('loginJenis').value;
+    const password = document.getElementById('loginPass').value;
+
+    if (!nik || !jenisPegawai || !password) {
+      return showAlert('Semua kolom login wajib diisi.', 'error');
+    }
+
+    panggilServer('login', { nik, jenisPegawai, password })
+      .then(res => {
+        if (res.status === 'error') return showAlert(res.message, 'error');
+        currentUser = res.user;
+        fotoBase64 = null;
+        document.getElementById('alertBox').style.display = 'none';
+        document.getElementById('authSection').classList.add('hidden');
+        document.getElementById('absenSection').classList.remove('hidden');
+
+        document.getElementById('pNama').textContent = currentUser.nama;
+        document.getElementById('pNik').textContent = 'NIK/NIP: ' + currentUser.nik;
+        document.getElementById('pJenjang').textContent = currentUser.jenjang;
+        document.getElementById('pJenis').textContent = currentUser.jenisPegawai;
+        document.getElementById('pUnit').textContent = currentUser.unitKerja;
+
+        document.getElementById('statusKehadiran').value = 'Hadir';
+        mulaiPantauGPS();
+        onStatusKehadiranChange();
+      })
+      .catch(() => showAlert('Gagal menghubungi server login.', 'error'));
+  }
+
+  function onStatusKehadiranChange() {
+    const statusHadir = document.getElementById('statusKehadiran').value;
+    const isHadir = statusHadir === 'Hadir';
+
+    document.getElementById('blokKameraSelfie').classList.toggle('hidden', !isHadir);
+    document.getElementById('menuAbsenHadir').classList.toggle('hidden', !isHadir);
+    document.getElementById('menuLaporAbsen').classList.toggle('hidden', isHadir);
+
+    if (isHadir) {
+      bukaKamera();
+    } else {
+      fotoBase64 = null;
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(t => t.stop());
+        mediaStream = null;
+      }
+    }
+    evaluasiTombolAbsen();
+  }
+
+  function muatDataAdmin() {
+    const pin = document.getElementById('adminPin').value.trim();
+    const bulan = document.getElementById('adminBulan').value.trim();
+    const box = document.getElementById('adminHasil');
+
+    if (!pin) {
+      return showAlert('Masukkan Kode PIN Admin terlebih dahulu.', 'error');
+    }
+
+    box.innerHTML = '⏳ Memeriksa PIN & memuat data...';
+
+    panggilServer('getRekapAdmin', { bulanTahun: bulan, pinAdmin: pin })
+      .then(res => {
+        if (res.status === 'error') {
+          box.innerHTML = '<span class="radius-out">' + res.message + '</span>';
+          return showAlert(res.message, 'error');
+        }
+
+        let html = '<b>Periode:</b> ' + res.bulan + ' • <b>Total Log:</b> ' + res.totalLogBulanIni + '<br><br>';
+        html += '<b>Arsip SPTJM:</b><br>';
+        if (res.arsipSptjm.length === 0) {
+          html += '- Belum ada SPTJM digenerate.<br>';
+        } else {
+          res.arsipSptjm.forEach(a => {
+            html += '• ' + a.unit + ' (' + a.jenjang + ') — <a href="' + a.link + '" target="_blank">Buka PDF</a><br>';
+          });
+        }
+        html += '<br><b>Absen Terbaru:</b><br>';
+        if (res.logsTerbaru.length === 0) {
+          html += '- Belum ada data absen.';
+        } else {
+          res.logsTerbaru.slice(0, 10).forEach(l => {
+            html += '• ' + l.tanggal + ' | ' + l.nama + ' (' + l.unit + ') — ' + l.status + ' [' + l.masuk + '/' + l.pulang + ']<br>';
+          });
+        }
+        box.innerHTML = html;
+      })
+      .catch(() => {
+        box.innerHTML = '<span class="radius-out">Gagal memuat data admin.</span>';
+      });
+  }
+
+  function prosesSPTJMWeb() {
+    const pin = document.getElementById('adminPin').value.trim();
+    const bulan = document.getElementById('adminBulan').value.trim();
+    const box = document.getElementById('adminHasil');
+
+    if (!pin) {
+      return showAlert('Masukkan Kode PIN Admin terlebih dahulu.', 'error');
+    }
+
+    box.innerHTML = '⏳ Sedang memverifikasi PIN & membuat dokumen SPTJM PDF...';
+
+    panggilServer('generateSPTJM', { bulanTahun: bulan, pinAdmin: pin })
+      .then(res => {
+        showAlert(res.message, res.status);
+        if (res.status === 'success') {
+          muatDataAdmin();
+        } else {
+          box.innerHTML = '<span class="radius-out">' + res.message + '</span>';
+        }
+      })
+      .catch(() => {
+        box.innerHTML = '<span class="radius-out">Gagal memproses SPTJM.</span>';
+      });
+  }
+
+  function hitungJarak(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const toRad = d => d * Math.PI / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon/2)**2;
+    return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+  }
+
+  function mulaiPantauGPS() {
+    const statusEl = document.getElementById('gpsStatus');
+    if (!navigator.geolocation) {
+      statusEl.textContent = '⚠️ Perangkat tidak mendukung GPS.';
+      return;
+    }
+
+    if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+
+    watchId = navigator.geolocation.watchPosition(
+      pos => {
+        userLat = pos.coords.latitude;
+        userLng = pos.coords.longitude;
+        const akurasi = Math.round(pos.coords.accuracy);
+        const locUnit = currentUser.lokasiUnit;
+
+        if (locUnit && !isNaN(locUnit.lat) && !isNaN(locUnit.lng)) {
+          jarakMeter = hitungJarak(userLat, userLng, locUnit.lat, locUnit.lng);
+          dalamRadius = jarakMeter <= locUnit.radius;
+          const badge = dalamRadius
+            ? '<span class="radius-ok">DALAM RADIUS (' + jarakMeter + ' m / maks ' + locUnit.radius + ' m)</span>'
+            : '<span class="radius-out">DI LUAR RADIUS (' + jarakMeter + ' m / maks ' + locUnit.radius + ' m)</span>';
+          statusEl.innerHTML = '📍 Koordinat: ' + userLat.toFixed(6) + ', ' + userLng.toFixed(6) + ' (±' + akurasi + 'm)<br>' + badge;
+        } else {
+          dalamRadius = true;
+          statusEl.innerHTML = '📍 Koordinat: ' + userLat.toFixed(6) + ', ' + userLng.toFixed(6) + ' (±' + akurasi + 'm)<br><span style="color:#64748b;">Koordinat radius unit belum diset di Master</span>';
+        }
+        evaluasiTombolAbsen();
+      },
+      err => {
+        dalamRadius = false;
+        statusEl.innerHTML = '<span class="radius-out">⚠️ Gagal mendapatkan lokasi GPS. Aktifkan izin lokasi browser.</span>';
+        evaluasiTombolAbsen();
+      },
+      { enableHighAccuracy: true, maximumAge: 5000, timeout: 10000 }
+    );
+  }
+
+  function bukaKamera() {
+    fotoBase64 = null;
+    document.getElementById('imgPreview').classList.add('hidden');
+    document.getElementById('canvasFoto').classList.add('hidden');
+    const videoEl = document.getElementById('videoCam');
+    videoEl.classList.remove('hidden');
+    document.getElementById('btnAmbilFoto').classList.remove('hidden');
+    document.getElementById('btnAmbilFoto').disabled = true;
+    document.getElementById('btnUlangFoto').classList.add('hidden');
+    evaluasiTombolAbsen();
+
+    if (mediaStream) {
+      mediaStream.getTracks().forEach(t => t.stop());
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      return showAlert('Kamera langsung tidak didukung di browser ini. Gunakan Chrome/Edge/Safari modern.', 'error');
+    }
+
+    const cobaStream = (constraints, sudahFallback) => {
+      navigator.mediaDevices.getUserMedia(constraints)
+        .then(stream => {
+          mediaStream = stream;
+          videoEl.srcObject = stream;
+          videoEl.onloadedmetadata = () => {
+            videoEl.play();
+            document.getElementById('btnAmbilFoto').disabled = false;
+          };
+        })
+        .catch(err => {
+          if (!sudahFallback) {
+            cobaStream({ video: true, audio: false }, true);
+            return;
+          }
+          const detailErr = err && err.name ? ' (' + err.name + ')' : '';
+          showAlert(
+            'Kamera langsung tidak dapat diakses' + detailErr + '. Izinkan akses Kamera pada situs ini di browser.',
+            'error'
+          );
+        });
+    };
+
+    cobaStream({ video: { facingMode: { ideal: 'user' } }, audio: false }, false);
+  }
+
+  function ambilFotoSelfie() {
+    const video = document.getElementById('videoCam');
+    const canvas = document.getElementById('canvasFoto');
+    if (!video.videoWidth) {
+      return showAlert('Kamera belum siap, tunggu sebentar.', 'error');
+    }
+
+    canvas.width = 480;
+    canvas.height = Math.round((video.videoHeight / video.videoWidth) * 480);
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    const waktuLabel = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Makassar' }) + ' WITA';
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+    ctx.fillRect(0, canvas.height - 34, canvas.width, 34);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(currentUser.nama + ' • ' + waktuLabel, 10, canvas.height - 12);
+
+    fotoBase64 = canvas.toDataURL('image/jpeg', 0.75);
+    const imgPreview = document.getElementById('imgPreview');
+    imgPreview.src = fotoBase64;
+    imgPreview.classList.remove('hidden');
+    video.classList.add('hidden');
+
+    if (mediaStream) {
+      mediaStream.getTracks().forEach(t => t.stop());
+    }
+
+    document.getElementById('btnAmbilFoto').classList.add('hidden');
+    document.getElementById('btnUlangFoto').classList.remove('hidden');
+    evaluasiTombolAbsen();
+  }
+
+  function evaluasiTombolAbsen() {
+    const statusHadir = document.getElementById('statusKehadiran').value;
+    if (statusHadir === 'Hadir') {
+      const siapHadir = Boolean(fotoBase64) && userLat !== null && dalamRadius;
+      document.getElementById('btnMasuk').disabled = !siapHadir;
+      document.getElementById('btnPulang').disabled = !siapHadir;
+    } else {
+      document.getElementById('btnLaporAbsen').disabled = false;
+    }
+  }
+
+  function kirimAbsen(tipe) {
+    const statusKehadiran = document.getElementById('statusKehadiran').value;
+    const keterangan = tipe === 'LAPOR'
+      ? document.getElementById('keteranganNonHadir').value.trim()
+      : '';
+
+    if (tipe === 'LAPOR' && !keterangan) {
+      return showAlert('Isi keterangan terlebih dahulu untuk status ' + statusKehadiran + '.', 'error');
+    }
+
+    if (tipe !== 'LAPOR' && !fotoBase64) {
+      return showAlert('Ambil foto selfie terlebih dahulu.', 'error');
+    }
+
+    document.getElementById('btnMasuk').disabled = true;
+    document.getElementById('btnPulang').disabled = true;
+    document.getElementById('btnLaporAbsen').disabled = true;
+
+    const payload = {
+      tipe: tipe,
+      nik: currentUser.nik,
+      nama: currentUser.nama,
+      jenjang: currentUser.jenjang,
+      jenisPegawai: currentUser.jenisPegawai,
+      unitKerja: currentUser.unitKerja,
+      lat: userLat,
+      lng: userLng,
+      statusKehadiran: statusKehadiran,
+      keterangan: keterangan,
+      fotoBase64: tipe === 'LAPOR' ? null : fotoBase64
+    };
+
+    panggilServer('simpanAbsen', payload)
+      .then(res => {
+        showAlert(res.message, res.status);
+        if (res.status === 'success') {
+          if (statusKehadiran === 'Hadir') {
+            bukaKamera();
+          } else {
+            document.getElementById('keteranganNonHadir').value = '';
+            evaluasiTombolAbsen();
+          }
+        } else {
+          evaluasiTombolAbsen();
+        }
+      })
+      .catch(() => {
+        showAlert('Gagal mengirim data absensi.', 'error');
+        evaluasiTombolAbsen();
+      });
+  }
+
+  function logout() {
+    if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
+    if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+    currentUser = null;
+    fotoBase64 = null;
+    document.getElementById('absenSection').classList.add('hidden');
+    document.getElementById('authSection').classList.remove('hidden');
+  }
+</script>
+</body>
+</html>
