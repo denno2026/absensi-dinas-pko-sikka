@@ -77,7 +77,44 @@
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.4px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: left;
+      margin-bottom: 6px;
+    }
+
+    .logo-frame {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.28);
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-fallback {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--navy);
+      text-align: center;
+      line-height: 1.15;
     }
 
     .header h2 {
@@ -88,13 +125,13 @@
     }
 
     .header p {
-      margin: 5px 0 0;
-      font-size: clamp(11.5px, 3vw, 12.5px);
+      margin: 3px 0 0;
+      font-size: clamp(11px, 3vw, 12px);
       opacity: 0.92;
     }
 
     .jam-wita {
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 12px;
       font-weight: 600;
       color: #dbeafe;
@@ -308,8 +345,21 @@
 <div class="app-container">
   <div class="header">
     <div class="header-pill">SISTEM KEHADIRAN RESMI</div>
-    <h2>E-ABSENSI DINAS PKO</h2>
-    <p>Pemerintah Kabupaten Sikka • PAUD • SD • SMP • Dinas</p>
+    <div class="brand-row">
+      <div class="logo-frame">
+        <img
+          src="./logo-sikka.png"
+          alt="Logo Kabupaten Sikka"
+          onload="this.nextElementSibling.classList.add('hidden')"
+          onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden')"
+        >
+        <span class="logo-fallback">KAB.<br>SIKKA</span>
+      </div>
+      <div>
+        <h2>E-ABSENSI DINAS PKO</h2>
+        <p>Pemerintah Kabupaten Sikka • PAUD • SD • SMP • Dinas</p>
+      </div>
+    </div>
     <div class="jam-wita" id="jamWita">Memuat waktu WITA...</div>
   </div>
 
@@ -340,11 +390,11 @@
           <option value="Pegawai Dinas PKO">Pegawai Dinas PKO</option>
           <option value="ASN Guru">ASN Guru</option>
           <option value="ASN PPPK">ASN PPPK</option>
-          <option value="PPPK-PW">PPPK-PW</option>
+          <option value="PPP-PW">PPP-PW</option>
           <option value="ASN Tendik">ASN Tendik</option>
           <option value="Guru Honor">Guru Honor</option>
           <option value="PPPK Teknis">PPPK Teknis</option>
-          <option value="Tendik-Admin Honor">Tendik-Admin Honor</option>
+          <option value="Tendik Honor">Tendik Honor</option>
         </select>
       </div>
       <div class="form-group">
