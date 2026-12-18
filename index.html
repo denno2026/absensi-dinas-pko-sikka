@@ -355,6 +355,7 @@
         >
         <span class="logo-fallback">KAB.<br>SIKKA</span>
       </div>
+
       <div>
         <h2>E-ABSENSI DINAS PKO</h2>
         <p>Pemerintah Kabupaten Sikka • PAUD • SD • SMP • Dinas</p>
@@ -408,11 +409,31 @@
     <!-- FORM REGISTRASI -->
     <div id="formReg" class="content hidden">
       <div class="section-intro">
-        Aktivasi akun menggunakan <b>NIK/NIP</b> dan <b>Jenis Pegawai</b> yang terdaftar pada database Dinas PKO Kab. Sikka.
+        Aktivasi mandiri satuan pendidikan & pegawai. Data otomatis tersimpan ke <b>Master_Pegawai</b> (kolom A–H) dan <b>Users_Auth</b>.
       </div>
       <div class="form-group">
         <label>NIK / NIP</label>
-        <input type="text" id="regNik" placeholder="Masukkan NIK atau NIP">
+        <input type="text" id="regNik" placeholder="Masukkan 16 digit NIK atau 18 digit NIP">
+      </div>
+      <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="regNama" placeholder="Nama lengkap pegawai / kepsek">
+      </div>
+      <div class="form-group">
+        <label>Unit Kerja / Sekolah</label>
+        <select id="regUnit" onchange="onRegUnitChange()">
+          <option value="">-- Memuat daftar unit kerja... --</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Jenjang</label>
+        <select id="regJenjang">
+          <option value="">-- Pilih Jenjang --</option>
+          <option value="Dinas PKO">Dinas PKO</option>
+          <option value="PAUD">PAUD</option>
+          <option value="SD">SD</option>
+          <option value="SMP">SMP</option>
+        </select>
       </div>
       <div class="form-group">
         <label>Jenis Pegawai</label>
@@ -429,11 +450,23 @@
         </select>
       </div>
       <div class="form-group">
+        <label>Email Kepsek</label>
+        <input type="email" id="regEmailKepsek" placeholder="email.sekolah@gmail.com">
+      </div>
+      <div class="form-group">
+        <label>Nama Kepsek</label>
+        <input type="text" id="regNamaKepsek" placeholder="Nama Kepala Sekolah / Pimpinan Unit">
+      </div>
+      <div class="form-group">
+        <label>NIP Kepsek</label>
+        <input type="text" id="regNipKepsek" placeholder="NIP Kepala Sekolah (opsional jika kosong)">
+      </div>
+      <div class="form-group">
         <label>Buat Kata Sandi Baru</label>
         <input type="password" id="regPass" placeholder="Minimal 6 karakter">
       </div>
-      <button type="button" class="btn-success" onclick="handleRegister()">Verifikasi & Aktifkan Akun</button>
-      <div class="auth-footer">Pastikan NIK/NIP & Jenis Pegawai sesuai data master</div>
+      <button type="button" class="btn-success" onclick="handleRegister()">Daftar & Aktifkan Akun</button>
+      <div class="auth-footer">Pastikan Unit Kerja sesuai daftar Master Lokasi agar radius GPS terbaca</div>
     </div>
 
     <!-- FORM ADMIN -->
@@ -527,6 +560,7 @@
   let fotoBase64 = null;
   let mediaStream = null;
   let watchId = null;
+  let daftarUnitCache = [];
 
   function updateJamWita() {
     const el = document.getElementById('jamWita');
@@ -576,21 +610,73 @@
     document.getElementById('formLogin').classList.toggle('hidden', tab !== 'login');
     document.getElementById('formReg').classList.toggle('hidden', tab !== 'reg');
     document.getElementById('formAdmin').classList.toggle('hidden', tab !== 'admin');
+    if (tab === 'reg') muatDaftarUnitReg();
+  }
+
+  function muatDaftarUnitReg() {
+    const sel = document.getElementById('regUnit');
+    if (!sel || daftarUnitCache.length > 0) return;
+
+    panggilServer('getDaftarUnit')
+      .then(res => {
+        if (res.status !== 'success' || !Array.isArray(res.data)) return;
+        daftarUnitCache = res.data;
+        sel.innerHTML = '<option value="">-- Pilih Unit Kerja / Sekolah --</option>';
+        daftarUnitCache.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.unitKerja;
+          opt.textContent = item.unitKerja;
+          opt.dataset.jenjang = item.jenjang;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {
+        sel.innerHTML = '<option value="">-- Gagal memuat daftar unit kerja --</option>';
+      });
+  }
+
+  function onRegUnitChange() {
+    const sel = document.getElementById('regUnit');
+    const selectedOpt = sel.options[sel.selectedIndex];
+    const jenjangOtomatis = selectedOpt ? selectedOpt.dataset.jenjang : '';
+    if (jenjangOtomatis) {
+      const jenjangEl = document.getElementById('regJenjang');
+      const exists = Array.from(jenjangEl.options).some(o => o.value === jenjangOtomatis);
+      if (!exists) {
+        const extra = document.createElement('option');
+        extra.value = jenjangOtomatis;
+        extra.textContent = jenjangOtomatis;
+        jenjangEl.appendChild(extra);
+      }
+      jenjangEl.value = jenjangOtomatis;
+    }
   }
 
   function handleRegister() {
-    const nik = document.getElementById('regNik').value;
-    const jenisPegawai = document.getElementById('regJenis').value;
-    const password = document.getElementById('regPass').value;
+    const payload = {
+      nik: document.getElementById('regNik').value.trim(),
+      nama: document.getElementById('regNama').value.trim(),
+      unitKerja: document.getElementById('regUnit').value.trim(),
+      jenjang: document.getElementById('regJenjang').value.trim(),
+      jenisPegawai: document.getElementById('regJenis').value.trim(),
+      emailKepsek: document.getElementById('regEmailKepsek').value.trim(),
+      namaKepsek: document.getElementById('regNamaKepsek').value.trim(),
+      nipKepsek: document.getElementById('regNipKepsek').value.trim(),
+      password: document.getElementById('regPass').value
+    };
 
-    if (!nik || !jenisPegawai || password.length < 6) {
-      return showAlert('Lengkapi NIK/NIP, Jenis Pegawai, dan Password minimal 6 karakter.', 'error');
+    if (!payload.nik || !payload.nama || !payload.unitKerja || !payload.jenjang || !payload.jenisPegawai || payload.password.length < 6) {
+      return showAlert('Lengkapi NIK/NIP, Nama, Unit Kerja, Jenjang, Jenis Pegawai, dan Password minimal 6 karakter.', 'error');
     }
 
-    panggilServer('register', { nik, jenisPegawai, password })
+    panggilServer('register', payload)
       .then(res => {
         showAlert(res.message, res.status);
-        if (res.status === 'success') switchTab('login');
+        if (res.status === 'success') {
+          document.getElementById('loginNik').value = payload.nik;
+          document.getElementById('loginJenis').value = payload.jenisPegawai;
+          switchTab('login');
+        }
       })
       .catch(() => showAlert('Gagal menghubungi server absensi.', 'error'));
   }
