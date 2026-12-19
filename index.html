@@ -312,6 +312,32 @@
       color: var(--slate-500);
     }
 
+    .monitoring-link-box {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .monitoring-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .monitoring-link:hover {
+      background: var(--blue-soft);
+      border-color: #93c5fd;
+    }
+
     .radius-ok { color: var(--emerald); font-weight: 700; }
     .radius-out { color: var(--rose); font-weight: 700; }
 
@@ -501,6 +527,9 @@
       </div>
       <button type="button" class="btn-primary" onclick="handleLogin()">Masuk ke Sistem Absensi</button>
       <div class="auth-footer">Dinas Pendidikan, Kepemudaan dan Olahraga Kab. Sikka</div>
+      <div class="monitoring-link-box">
+        <a class="monitoring-link" href="./monitoring.html">📊 Dashboard Monitoring Pimpinan</a>
+      </div>
     </div>
 
     <!-- FORM REGISTRASI -->
