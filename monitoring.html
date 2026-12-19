@@ -11,13 +11,13 @@
     header { background:linear-gradient(135deg,var(--navy),var(--blue)); color:#fff; padding:18px 20px; }
     header h1 { margin:0; font-size:19px; }
     header p { margin:4px 0 0; font-size:12.5px; opacity:.9; }
-    .wrap { max-width:1040px; margin:18px auto; padding:0 14px 32px; }
+    .wrap { max-width:1120px; margin:18px auto; padding:0 14px 32px; }
     .card { background:#fff; border-radius:14px; padding:16px; border:1px solid #e2e8f0; margin-bottom:14px; }
-    .grid-auth { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; align-items:end; }
+    .grid-auth { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; align-items:end; }
     label { display:block; font-size:12px; font-weight:700; color:var(--slate); margin-bottom:5px; }
-    input, select, button { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1; font-size:14px; }
+    input, select, button { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1; font-size:14px; background:#fff; color:#0f172a; }
     .token-wrap { position:relative; display:flex; align-items:center; }
-    .token-wrap input { padding-right:44px; }
+    .token-wrap input { padding-right:42px; }
     .btn-eye {
       position:absolute; right:6px; width:auto; padding:6px 8px; margin:0;
       background:transparent; color:var(--slate); border:none; font-size:14px; cursor:pointer;
@@ -36,6 +36,7 @@
     th { background:#f8fafc; color:var(--slate); font-weight:700; }
     .hidden { display:none; }
     .err { color:#b91c1c; font-weight:600; margin-top:10px; font-size:13px; }
+    .note-sptjm { font-size:12px; color:#64748b; margin-bottom:8px; }
   </style>
 </head>
 <body>
@@ -55,8 +56,19 @@
           </div>
         </div>
         <div>
+          <label>Mode Periode</label>
+          <select id="modePeriode" onchange="onModePeriodeChange()">
+            <option value="BULAN">Per Bulan</option>
+            <option value="TANGGAL">Per Tanggal</option>
+          </select>
+        </div>
+        <div id="wrapBulan">
           <label>Periode (MM-YYYY)</label>
           <input type="text" id="bulanInput" autocomplete="off" placeholder="Kosongkan = bulan ini">
+        </div>
+        <div id="wrapTanggal" class="hidden">
+          <label>Tanggal Cek</label>
+          <input type="date" id="tanggalInput" autocomplete="off">
         </div>
         <div>
           <label>Filter Jenjang</label>
@@ -112,7 +124,8 @@
       </div>
 
       <div class="card">
-        <h3 style="margin:0 0 10px; font-size:15px;">Status Arsip & Pengiriman SPTJM</h3>
+        <h3 style="margin:0 0 6px; font-size:15px;">Status Arsip & Pengiriman SPTJM</h3>
+        <div id="noteSptjm" class="note-sptjm">Arsip SPTJM ditampilkan berdasarkan bulan periode yang dipilih.</div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Unit Kerja</th><th>Jenjang</th><th>Status</th><th>Dokumen</th></tr></thead>
@@ -128,8 +141,14 @@
     let rekapCache = [];
     let lastQuery = null;
 
-    // Bersihkan sisa penyimpanan sesi lama agar token tidak melekat
     sessionStorage.removeItem('pko_mon_token');
+
+    function onModePeriodeChange() {
+      const mode = document.getElementById('modePeriode').value;
+      const isTanggal = mode === 'TANGGAL';
+      document.getElementById('wrapBulan').classList.toggle('hidden', isTanggal);
+      document.getElementById('wrapTanggal').classList.toggle('hidden', !isTanggal);
+    }
 
     function toggleTokenVisibility() {
       const inp = document.getElementById('tokenInput');
@@ -144,9 +163,12 @@
       tokenInp.value = '';
       tokenInp.type = 'password';
       document.getElementById('btnToggleToken').textContent = '👁️';
+      document.getElementById('modePeriode').value = 'BULAN';
       document.getElementById('bulanInput').value = '';
+      document.getElementById('tanggalInput').value = '';
       document.getElementById('jenjangInput').value = 'ALL';
       document.getElementById('unitInput').value = '';
+      onModePeriodeChange();
     }
 
     function refreshDashboard() {
@@ -166,7 +188,9 @@
         : {
             action: 'getMonitoringPimpinan',
             token: document.getElementById('tokenInput').value.trim(),
+            modePeriode: document.getElementById('modePeriode').value,
             bulanTahun: document.getElementById('bulanInput').value.trim(),
+            tanggal: document.getElementById('tanggalInput').value.trim(),
             jenjang: document.getElementById('jenjangInput').value,
             unitKerja: document.getElementById('unitInput').value.trim()
           };
@@ -197,8 +221,13 @@
 
           document.getElementById('panelData').classList.remove('hidden');
           const kunciLabel = res.pejabat.lockedJenjang ? ' • Terkunci: ' + res.pejabat.scopeJenjang : '';
+          const labelPeriode = res.labelPeriode || res.bulan;
+          const jenisPeriode = res.modePeriode === 'TANGGAL' ? 'Tanggal' : 'Periode';
           document.getElementById('infoPejabat').textContent =
-            res.pejabat.nama + ' • Role: ' + res.pejabat.role + kunciLabel + ' • Periode: ' + res.bulan;
+            res.pejabat.nama + ' • Role: ' + res.pejabat.role + kunciLabel + ' • ' + jenisPeriode + ': ' + labelPeriode;
+
+          document.getElementById('noteSptjm').textContent =
+            'Arsip SPTJM mengacu ke bulan ' + res.bulan + (res.modePeriode === 'TANGGAL' ? ' (SPTJM diterbitkan per bulan).' : '.');
 
           document.getElementById('kTotal').textContent   = res.ringkasan.totalLog;
           document.getElementById('kHadir').textContent   = res.ringkasan.hadir;
@@ -218,7 +247,6 @@
             '</td><td>' + (a.link ? '<a href="' + a.link + '" target="_blank">Buka PDF</a>' : '-') + '</td></tr>'
           ).join('') || '<tr><td colspan="4">Belum ada arsip SPTJM.</td></tr>';
 
-          // Kosongkan input setelah data termuat agar tidak melekat
           resetFormInputs();
         })
         .catch(() => { errBox.textContent = 'Gagal menghubungi server.'; });
