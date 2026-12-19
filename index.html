@@ -337,6 +337,103 @@
       transform: scaleX(-1);
     }
 
+    /* POPUP MODAL HASIL REGISTRASI */
+    @keyframes modalBackdropIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9999;
+      animation: modalBackdropIn 0.18s ease-out both;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 24px 20px 20px;
+      text-align: center;
+      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.32);
+      border: 1px solid var(--slate-200);
+      animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .modal-card.success   { border-top: 5px solid var(--emerald); }
+    .modal-card.duplicate { border-top: 5px solid var(--amber); }
+    .modal-card.error     { border-top: 5px solid var(--rose); }
+
+    .modal-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .modal-icon.success   { background: #dcfce7; color: #166534; }
+    .modal-icon.duplicate { background: #fef3c7; color: #b45309; }
+    .modal-icon.error     { background: #fee2e2; color: #991b1b; }
+
+    .modal-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .modal-badge.success   { background: #dcfce7; color: #166534; }
+    .modal-badge.duplicate { background: #fef3c7; color: #92400e; }
+    .modal-badge.error     { background: #fee2e2; color: #991b1b; }
+
+    .modal-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--slate-900);
+    }
+
+    .modal-card p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--slate-700);
+      word-break: break-word;
+    }
+
+    .modal-meta {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin: 0 0 16px;
+      text-align: left;
+      font-size: 12.5px;
+      color: var(--slate-700);
+      line-height: 1.55;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -382,7 +479,7 @@
       </div>
       <div class="form-group">
         <label>NIK / NIP</label>
-        <input type="text" id="loginNik" placeholder="Masukkan 16 digit NIK atau 18 digit NIP">
+        <input type="text" id="loginNik" inputmode="numeric" maxlength="18" pattern="[0-9]*" oninput="filterAngka(this, 18)" placeholder="Masukkan 16 digit NIK atau 18 digit NIP">
       </div>
       <div class="form-group">
         <label>Jenis Pegawai (Kunci Login)</label>
@@ -409,11 +506,11 @@
     <!-- FORM REGISTRASI -->
     <div id="formReg" class="content hidden">
       <div class="section-intro">
-        Aktivasi mandiri satuan pendidikan & pegawai dinas pendidikan. 
+        Aktivasi mandiri satuan pendidikan & pegawai dinas pendidikan.
       </div>
       <div class="form-group">
         <label>NIK / NIP</label>
-        <input type="text" id="regNik" placeholder="Masukkan 16 digit NIK atau 18 digit NIP">
+        <input type="text" id="regNik" inputmode="numeric" maxlength="18" pattern="[0-9]*" oninput="filterAngka(this, 18)" placeholder="Masukkan 16 digit NIK atau 18 digit NIP">
       </div>
       <div class="form-group">
         <label>Nama Lengkap</label>
@@ -450,8 +547,8 @@
         </select>
       </div>
       <div class="form-group">
-        <label>Email Pimpinan</label>
-        <input type="email" id="regEmailKepsek" placeholder="email.sekolah@gmail.com">
+        <label>Email Pimpinan (Wajib @gmail.com)</label>
+        <input type="email" id="regEmailKepsek" pattern="[a-zA-Z0-9._%+-]+@gmail\.com" placeholder="email.sekolah@gmail.com">
       </div>
       <div class="form-group">
         <label>Nama Pimpinan</label>
@@ -459,11 +556,11 @@
       </div>
       <div class="form-group">
         <label>NIP Pimpinan</label>
-        <input type="text" id="regNipKepsek" placeholder="NIP Kepala Sekolah (opsional jika kosong)">
+        <input type="text" id="regNipKepsek" inputmode="numeric" maxlength="18" pattern="[0-9]*" oninput="filterAngka(this, 18)" placeholder="18 digit NIP Kepala Sekolah (opsional jika kosong)">
       </div>
       <div class="form-group">
         <label>Buat Kata Sandi Baru</label>
-        <input type="password" id="regPass" placeholder="Minimal 6 karakter">
+        <input type="password" id="regPass" minlength="8" placeholder="Minimal 8 karakter">
       </div>
       <button type="button" class="btn-success" onclick="handleRegister()">Daftar & Aktifkan Akun</button>
       <div class="auth-footer">Pastikan Unit Kerja sesuai daftar Master Lokasi agar radius GPS terbaca</div>
@@ -548,6 +645,18 @@
   </div>
 </div>
 
+<!-- POPUP CARD HASIL REGISTRASI -->
+<div id="regModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
+  <div id="regModalCard" class="modal-card success">
+    <div id="regModalIcon" class="modal-icon success">✓</div>
+    <div id="regModalBadge" class="modal-badge success">Akun Aktif</div>
+    <h3 id="regModalTitle">Aktivasi Berhasil</h3>
+    <p id="regModalMsg">Akun Anda sudah aktif dan siap dipakai login absen.</p>
+    <div id="regModalMeta" class="modal-meta hidden"></div>
+    <button type="button" id="regModalBtn" class="btn-success" onclick="tutupPopupRegistrasi()">Langsung Login Absen</button>
+  </div>
+</div>
+
 <script>
   // GANTI URL DI BAWAH INI DENGAN LINK WEB APP APPS SCRIPT ANDA (.../exec)
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMFhe-q2EzsSwFCKIeoYjm72ZiBbgOqOjLU9ujcIMfka4HAoOZza0-cBpG5tnAXYcWCg/exec';
@@ -561,6 +670,16 @@
   let mediaStream = null;
   let watchId = null;
   let daftarUnitCache = [];
+
+  let lastRegisteredNik = '';
+  let lastRegisteredJenis = '';
+  let regPopupShouldLogin = false;
+
+  function filterAngka(inputEl, maxLen) {
+    if (!inputEl) return;
+    const cleaned = String(inputEl.value || '').replace(/\D/g, '').slice(0, maxLen || 18);
+    if (inputEl.value !== cleaned) inputEl.value = cleaned;
+  }
 
   function updateJamWita() {
     const el = document.getElementById('jamWita');
@@ -652,42 +771,175 @@
     }
   }
 
+  function tampilkanPopupRegistrasi(mode, title, message, metaLines = [], goLoginAfter = false) {
+    const modal   = document.getElementById('regModal');
+    const card    = document.getElementById('regModalCard');
+    const icon    = document.getElementById('regModalIcon');
+    const badge   = document.getElementById('regModalBadge');
+    const titleEl = document.getElementById('regModalTitle');
+    const msgEl   = document.getElementById('regModalMsg');
+    const metaEl  = document.getElementById('regModalMeta');
+    const btn     = document.getElementById('regModalBtn');
+
+    const cfg = {
+      success:   { icon: '✓', badge: 'Akun Aktif',       btnClass: 'btn-success', btnText: 'Langsung Login Absen' },
+      duplicate: { icon: 'i', badge: 'Sudah Terdaftar',  btnClass: 'btn-primary', btnText: 'Ke Halaman Login' },
+      error:     { icon: '!', badge: 'Perlu Diperbaiki', btnClass: 'btn-danger',  btnText: 'Tutup & Periksa' }
+    }[mode] || { icon: '!', badge: 'Info', btnClass: 'btn-danger', btnText: 'Tutup' };
+
+    card.className  = 'modal-card ' + mode;
+    icon.className  = 'modal-icon ' + mode;
+    icon.textContent = cfg.icon;
+    badge.className = 'modal-badge ' + mode;
+    badge.textContent = cfg.badge;
+
+    titleEl.textContent = title;
+    msgEl.textContent   = message;
+
+    if (metaLines && metaLines.length) {
+      metaEl.innerHTML = metaLines.join('<br>');
+      metaEl.classList.remove('hidden');
+    } else {
+      metaEl.innerHTML = '';
+      metaEl.classList.add('hidden');
+    }
+
+    btn.className = cfg.btnClass;
+    btn.style.marginTop = '0';
+    btn.textContent = goLoginAfter ? cfg.btnText : 'Tutup & Periksa';
+
+    regPopupShouldLogin = goLoginAfter;
+    modal.classList.remove('hidden');
+  }
+
+  function tutupPopupRegistrasi() {
+    document.getElementById('regModal').classList.add('hidden');
+    if (regPopupShouldLogin) {
+      if (lastRegisteredNik) document.getElementById('loginNik').value = lastRegisteredNik;
+      if (lastRegisteredJenis) document.getElementById('loginJenis').value = lastRegisteredJenis;
+      switchTab('login');
+    }
+  }
+
+  function validasiFormRegistrasi(payload) {
+    const nikDigits       = String(payload.nik || '').replace(/\D/g, '');
+    const nipKepsekDigits = String(payload.nipKepsek || '').replace(/\D/g, '');
+    const emailLower      = String(payload.emailKepsek || '').trim().toLowerCase();
+
+    if (!payload.nama || !payload.unitKerja || !payload.jenjang || !payload.jenisPegawai) {
+      return 'Lengkapi Nama, Unit Kerja, Jenjang, dan Jenis Pegawai.';
+    }
+    if (!/^\d{16}$|^\d{18}$/.test(nikDigits)) {
+      return 'NIK harus 16 digit atau NIP harus 18 digit (angka saja).';
+    }
+    if (payload.nipKepsek && !/^\d{18}$/.test(nipKepsekDigits)) {
+      return 'NIP Pimpinan harus 18 digit angka saja jika diisi.';
+    }
+    if (!emailLower || !/^[a-z0-9._%+-]+@gmail\.com$/.test(emailLower)) {
+      return 'Email Pimpinan wajib menggunakan domain @gmail.com.';
+    }
+    if (String(payload.password || '').length < 8) {
+      return 'Kata sandi minimal 8 karakter.';
+    }
+    return '';
+  }
+
   function handleRegister() {
+    const btnDaftar = document.querySelector('#formReg button.btn-success');
     const payload = {
-      nik: document.getElementById('regNik').value.trim(),
+      nik: document.getElementById('regNik').value.replace(/\D/g, '').trim(),
       nama: document.getElementById('regNama').value.trim(),
       unitKerja: document.getElementById('regUnit').value.trim(),
       jenjang: document.getElementById('regJenjang').value.trim(),
       jenisPegawai: document.getElementById('regJenis').value.trim(),
-      emailKepsek: document.getElementById('regEmailKepsek').value.trim(),
+      emailKepsek: document.getElementById('regEmailKepsek').value.trim().toLowerCase(),
       namaKepsek: document.getElementById('regNamaKepsek').value.trim(),
-      nipKepsek: document.getElementById('regNipKepsek').value.trim(),
+      nipKepsek: document.getElementById('regNipKepsek').value.replace(/\D/g, '').trim(),
       password: document.getElementById('regPass').value
     };
 
-    if (!payload.nik || !payload.nama || !payload.unitKerja || !payload.jenjang || !payload.jenisPegawai || payload.password.length < 6) {
-      return showAlert('Lengkapi NIK/NIP, Nama, Unit Kerja, Jenjang, Jenis Pegawai, dan Password minimal 6 karakter.', 'error');
+    const errValidasi = validasiFormRegistrasi(payload);
+    if (errValidasi) {
+      showAlert(errValidasi, 'error');
+      tampilkanPopupRegistrasi('error', 'Aktivasi Belum Berhasil', errValidasi, [], false);
+      return;
+    }
+
+    if (btnDaftar) {
+      btnDaftar.disabled = true;
+      btnDaftar.textContent = 'Memproses Aktivasi...';
     }
 
     panggilServer('register', payload)
       .then(res => {
-        showAlert(res.message, res.status);
+        const isDuplicate = res.status === 'error' && (
+          res.code === 'ALREADY_EXISTS' ||
+          String(res.message || '').toLowerCase().includes('sudah terdaftar')
+        );
+
         if (res.status === 'success') {
-          document.getElementById('loginNik').value = payload.nik;
-          document.getElementById('loginJenis').value = payload.jenisPegawai;
-          switchTab('login');
+          lastRegisteredNik = payload.nik;
+          lastRegisteredJenis = payload.jenisPegawai;
+          showAlert(res.message, 'success');
+
+          ['regNik', 'regNama', 'regEmailKepsek', 'regNamaKepsek', 'regNipKepsek', 'regPass'].forEach(id => {
+            document.getElementById(id).value = '';
+          });
+
+          tampilkanPopupRegistrasi(
+            'success',
+            'Akun Berhasil Diaktifkan',
+            res.message || 'Akun Anda sudah aktif dan siap dipakai login absen.',
+            [
+              '<b>Nama:</b> ' + payload.nama,
+              '<b>NIK/NIP:</b> ' + payload.nik,
+              '<b>Unit Kerja:</b> ' + payload.unitKerja
+            ],
+            true
+          );
+        } else if (isDuplicate) {
+          lastRegisteredNik = payload.nik;
+          lastRegisteredJenis = payload.jenisPegawai;
+          showAlert(res.message, 'error');
+          tampilkanPopupRegistrasi(
+            'duplicate',
+            'NIK/NIP Sudah Terdaftar',
+            'Akun ini sudah aktif sebelumnya. Silakan langsung login untuk absen.',
+            [
+              '<b>NIK/NIP:</b> ' + payload.nik,
+              '<b>Jenis Pegawai:</b> ' + payload.jenisPegawai
+            ],
+            true
+          );
+        } else {
+          const msg = res.message || 'Periksa kembali data aktivasi Anda.';
+          showAlert(msg, 'error');
+          tampilkanPopupRegistrasi('error', 'Aktivasi Belum Berhasil', msg, [], false);
         }
       })
-      .catch(() => showAlert('Gagal menghubungi server absensi.', 'error'));
+      .catch(() => {
+        const msg = 'Gagal menghubungi server absensi.';
+        showAlert(msg, 'error');
+        tampilkanPopupRegistrasi('error', 'Koneksi Bermasalah', msg, [], false);
+      })
+      .finally(() => {
+        if (btnDaftar) {
+          btnDaftar.disabled = false;
+          btnDaftar.textContent = 'Daftar & Aktifkan Akun';
+        }
+      });
   }
 
   function handleLogin() {
-    const nik = document.getElementById('loginNik').value;
+    const nik = document.getElementById('loginNik').value.replace(/\D/g, '').trim();
     const jenisPegawai = document.getElementById('loginJenis').value;
     const password = document.getElementById('loginPass').value;
 
     if (!nik || !jenisPegawai || !password) {
       return showAlert('Semua kolom login wajib diisi.', 'error');
+    }
+    if (!/^\d{16}$|^\d{18}$/.test(nik)) {
+      return showAlert('NIK harus 16 digit atau NIP harus 18 digit angka saja.', 'error');
     }
 
     panggilServer('login', { nik, jenisPegawai, password })
@@ -808,6 +1060,14 @@
     return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
   }
 
+  function parseKoordinatClient(val) {
+    if (typeof val === 'number') return Number.isFinite(val) ? val : NaN;
+    const s = String(val ?? '').trim();
+    if (!s) return NaN;
+    if (/^-?\d+,\d+$/.test(s)) return parseFloat(s.replace(',', '.'));
+    return parseFloat(s);
+  }
+
   function mulaiPantauGPS() {
     const statusEl = document.getElementById('gpsStatus');
     if (!navigator.geolocation) {
@@ -823,13 +1083,16 @@
         userLng = pos.coords.longitude;
         const akurasi = Math.round(pos.coords.accuracy);
         const locUnit = currentUser.lokasiUnit;
+        const unitLat = locUnit ? parseKoordinatClient(locUnit.lat) : NaN;
+        const unitLng = locUnit ? parseKoordinatClient(locUnit.lng) : NaN;
+        const unitRad = locUnit ? (parseFloat(locUnit.radius) || 100) : 100;
 
-        if (locUnit && !isNaN(locUnit.lat) && !isNaN(locUnit.lng)) {
-          jarakMeter = hitungJarak(userLat, userLng, locUnit.lat, locUnit.lng);
-          dalamRadius = jarakMeter <= locUnit.radius;
+        if (!isNaN(unitLat) && !isNaN(unitLng)) {
+          jarakMeter = hitungJarak(userLat, userLng, unitLat, unitLng);
+          dalamRadius = jarakMeter <= unitRad;
           const badge = dalamRadius
-            ? '<span class="radius-ok">DALAM RADIUS (' + jarakMeter + ' m / maks ' + locUnit.radius + ' m)</span>'
-            : '<span class="radius-out">DI LUAR RADIUS (' + jarakMeter + ' m / maks ' + locUnit.radius + ' m)</span>';
+            ? '<span class="radius-ok">DALAM RADIUS (' + jarakMeter + ' m / maks ' + unitRad + ' m)</span>'
+            : '<span class="radius-out">DI LUAR RADIUS (' + jarakMeter + ' m / maks ' + unitRad + ' m)</span>';
           statusEl.innerHTML = '📍 Koordinat: ' + userLat.toFixed(6) + ', ' + userLng.toFixed(6) + ' (±' + akurasi + 'm)<br>' + badge;
         } else {
           dalamRadius = true;
