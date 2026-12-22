@@ -143,6 +143,7 @@
 
     .tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
       padding: 8px 12px;
       border-bottom: 1px solid var(--slate-200);
@@ -150,12 +151,12 @@
     }
 
     .tab {
-      flex: 1;
-      padding: 10px 6px;
+      flex: 1 1 46%;
+      padding: 9px 6px;
       text-align: center;
       cursor: pointer;
       font-weight: 600;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--slate-500);
       border-radius: 10px;
       transition: all 0.18s ease;
@@ -190,6 +191,12 @@
 
     .form-group {
       margin-bottom: 14px;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
     label {
@@ -303,6 +310,38 @@
       word-break: break-word;
     }
 
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: 11px;
+      margin-top: 10px;
+      background: #ffffff;
+    }
+
+    table.rekap-status {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      min-width: 420px;
+    }
+
+    table.rekap-status th {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 9px 8px;
+      text-align: left;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    table.rekap-status td {
+      padding: 8px;
+      border-top: 1px solid var(--slate-200);
+      color: var(--slate-900);
+      vertical-align: top;
+    }
+
     .auth-footer {
       margin-top: 18px;
       padding-top: 12px;
@@ -310,32 +349,6 @@
       text-align: center;
       font-size: 11.5px;
       color: var(--slate-500);
-    }
-
-    .monitoring-link-box {
-      margin-top: 12px;
-      text-align: center;
-    }
-
-    .monitoring-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
-      color: var(--navy);
-      font-size: 12.5px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .monitoring-link:hover {
-      background: var(--blue-soft);
-      border-color: #93c5fd;
     }
 
     .radius-ok { color: var(--emerald); font-weight: 700; }
@@ -490,18 +503,19 @@
   <!-- NOTIFIKASI -->
   <div id="alertBox" class="alert"></div>
 
-  <!-- HALAMAN AUTH (LOGIN, REGISTRASI & ADMIN) -->
+  <!-- HALAMAN AUTH (LOGIN, REGISTRASI, CEK STATUS & ADMIN) -->
   <div id="authSection">
     <div class="tabs">
       <div class="tab active" id="tabLogin" onclick="switchTab('login')">Login Absen</div>
       <div class="tab" id="tabReg" onclick="switchTab('reg')">Aktivasi Akun</div>
+      <div class="tab" id="tabCek" onclick="switchTab('cek')">Cek Status</div>
       <div class="tab" id="tabAdmin" onclick="switchTab('admin')">Admin Dinas</div>
     </div>
 
     <!-- FORM LOGIN -->
     <div id="formLogin" class="content">
       <div class="section-intro">
-        Masuk menggunakan <b>NIK/NIP</b>, <b>Jenis Pegawai</b>, dan kata sandi akun yang sudah diaktivasi.
+        Masuk menggunakan <b>NIK/NIP</b>, <b>Jenis Pegawai</b>, dan kata sandi akun yang sudah diaktivasi. Jika lupa kata sandi, hubungi Admin Dinas PKO untuk reset via menu <b>Reset Password User</b>.
       </div>
       <div class="form-group">
         <label>NIK / NIP</label>
@@ -565,7 +579,7 @@
           <option value="">-- Pilih Jenis Pegawai --</option>
           <option value="Pegawai Dinas PKO">Pegawai Dinas PKO</option>
           <option value="Kepsek Definitif">Kepsek Definitif</option>
-          <option value="ASN Guru">ASN Guru</option>
+          <option value="ASN Guru PNS">ASN Guru PNS</option>
           <option value="ASN GURU PPPK">ASN GURU PPPK</option>
           <option value="PPPK TEKNIS">PPPK TEKNIS</option>
           <option value="PPPK GURU-PW">PPPK GURU-PW</option>
@@ -594,6 +608,45 @@
       <div class="auth-footer">Pastikan Unit Kerja sesuai daftar Master Lokasi agar radius GPS terbaca</div>
     </div>
 
+    <!-- FORM CEK STATUS ABSEN (HALAMAN LOGIN) -->
+    <div id="formCekStatus" class="content hidden">
+      <div class="section-intro">
+        Cek status absen berdasarkan <b>NIP/NIK</b> atau <b>Nama Lengkap</b> yang valid. Data ditarik dari <code>Log_Absensi</code> ke sheet <code>Cek_Status_Absen</code> lalu ditampilkan di bawah.
+      </div>
+      <div class="form-group">
+        <label>NIP / NIK atau Nama Lengkap</label>
+        <input type="text" id="cekQuery" placeholder="Contoh: 199110262024211020 atau Nama Lengkap">
+      </div>
+      <div class="form-group">
+        <label>Filter Tanggal / Bulan / Tahun (Opsional)</label>
+        <div class="filter-grid">
+          <input type="text" id="cekTanggal" inputmode="numeric" maxlength="2" oninput="filterAngka(this, 2)" placeholder="Tgl (01-31)">
+          <input type="text" id="cekBulan" inputmode="numeric" maxlength="2" oninput="filterAngka(this, 2)" placeholder="Bln (01-12)">
+          <input type="text" id="cekTahun" inputmode="numeric" maxlength="4" oninput="filterAngka(this, 4)" placeholder="Thn (2026)">
+        </div>
+      </div>
+      <button type="button" class="btn-primary" id="btnCekStatus" onclick="muatCekStatusAbsen()">🔍 Cek Status Absen</button>
+
+      <div id="cekStatusInfo" class="status-box" style="margin-top:14px;">
+        Masukkan <b>NIP/NIK</b> atau <b>Nama Lengkap</b> yang valid lalu klik <b>Cek Status Absen</b>.
+      </div>
+      <div class="table-wrap hidden" id="cekStatusTableWrap">
+        <table class="rekap-status">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>NIP/NIK</th>
+              <th>Absen Masuk</th>
+              <th>Pulang</th>
+            </tr>
+          </thead>
+          <tbody id="cekStatusTbody"></tbody>
+        </table>
+      </div>
+      <div class="auth-footer">Sumber rekap: Sheet Cek_Status_Absen (dari Log_Absensi)</div>
+    </div>
+
     <!-- FORM ADMIN -->
     <div id="formAdmin" class="content hidden">
       <div class="section-intro">
@@ -610,7 +663,7 @@
       <button type="button" class="btn-primary" onclick="muatDataAdmin()">📊 Muat Rekap & Arsip SPTJM</button>
       <button type="button" class="btn-warning" onclick="prosesSPTJMWeb()">📄 Generate SPTJM Periode Ini</button>
       <a class="btn-warning" href="./monitoring.html" style="display:block; text-align:center; text-decoration:none; padding:13px 14px; border-radius:11px; font-size:14.5px; font-weight:700; margin-top:8px;">📊 Dashboard Monitoring Pimpinan</a>
-      
+
       <div id="adminHasil" class="status-box" style="margin-top:14px;">
         Masukkan <b>Kode PIN Admin</b> lalu klik <b>Muat Rekap & Arsip SPTJM</b>.
       </div>
@@ -626,6 +679,7 @@
       <h3 id="pNama">Nama Pegawai</h3>
       <div style="font-size:13px; color:#475569;" id="pNik">NIK/NIP: -</div>
       <div style="font-size:13px; font-weight:600; color:#0f4c81; margin-top:4px;" id="pUnit">Unit Kerja: -</div>
+      <button type="button" class="btn-dark" style="margin-top:10px; padding:9px 12px; font-size:12.5px;" onclick="bukaCekStatusSaya()">📋 Cek Status Absen Saya</button>
     </div>
 
     <div class="form-group">
@@ -710,6 +764,14 @@
     if (inputEl.value !== cleaned) inputEl.value = cleaned;
   }
 
+  function escapeHtml(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   function updateJamWita() {
     const el = document.getElementById('jamWita');
     if (!el) return;
@@ -754,11 +816,86 @@
     document.getElementById('alertBox').style.display = 'none';
     document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
     document.getElementById('tabReg').classList.toggle('active', tab === 'reg');
+    document.getElementById('tabCek').classList.toggle('active', tab === 'cek');
     document.getElementById('tabAdmin').classList.toggle('active', tab === 'admin');
     document.getElementById('formLogin').classList.toggle('hidden', tab !== 'login');
     document.getElementById('formReg').classList.toggle('hidden', tab !== 'reg');
+    document.getElementById('formCekStatus').classList.toggle('hidden', tab !== 'cek');
     document.getElementById('formAdmin').classList.toggle('hidden', tab !== 'admin');
     if (tab === 'reg') muatDaftarUnitReg();
+  }
+
+  function bukaCekStatusSaya() {
+    if (!currentUser) return;
+    logout();
+    switchTab('cek');
+    document.getElementById('cekQuery').value = currentUser.nik;
+    const now = new Date();
+    const parts = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Makassar' }).split('-');
+    document.getElementById('cekTahun').value = parts[0] || '';
+    document.getElementById('cekBulan').value = parts[1] || '';
+    document.getElementById('cekTanggal').value = parts[2] || '';
+    muatCekStatusAbsen();
+  }
+
+  function muatCekStatusAbsen() {
+    const query = document.getElementById('cekQuery').value.trim();
+    const tanggal = document.getElementById('cekTanggal').value.trim();
+    const bulan = document.getElementById('cekBulan').value.trim();
+    const tahun = document.getElementById('cekTahun').value.trim();
+
+    const infoEl = document.getElementById('cekStatusInfo');
+    const wrapEl = document.getElementById('cekStatusTableWrap');
+    const tbodyEl = document.getElementById('cekStatusTbody');
+    const btnEl = document.getElementById('btnCekStatus');
+
+    if (!query) {
+      wrapEl.classList.add('hidden');
+      infoEl.innerHTML = '<span class="radius-out">Masukkan NIP/NIK atau Nama Lengkap yang valid.</span>';
+      return showAlert('Masukkan NIP/NIK atau Nama Lengkap yang valid.', 'error');
+    }
+
+    btnEl.disabled = true;
+    btnEl.textContent = 'Menarik Data...';
+    infoEl.innerHTML = '⏳ Menarik data dari <code>Log_Absensi</code> ke <code>Cek_Status_Absen</code>...';
+
+    panggilServer('cekStatusAbsen', { query, tanggal, bulan, tahun })
+      .then(res => {
+        if (res.status !== 'success') {
+          wrapEl.classList.add('hidden');
+          infoEl.innerHTML = '<span class="radius-out">' + escapeHtml(res.message || 'Data tidak ditemukan.') + '</span>';
+          return showAlert(res.message || 'Pengecekan gagal.', 'error');
+        }
+
+        const rows = Array.isArray(res.data) ? res.data : [];
+        const filterLabel = [tanggal, bulan, tahun].filter(Boolean).join('-') || 'Semua Periode';
+        infoEl.innerHTML = '<b>Hasil:</b> ' + rows.length + ' baris • <b>Filter:</b> ' + escapeHtml(filterLabel);
+
+        if (rows.length === 0) {
+          wrapEl.classList.add('hidden');
+          tbodyEl.innerHTML = '';
+          return;
+        }
+
+        tbodyEl.innerHTML = rows.map((item, idx) => (
+          '<tr>' +
+            '<td>' + (idx + 1) + '</td>' +
+            '<td>' + escapeHtml(item.namaPerson || item.nama || '-') + '</td>' +
+            '<td>' + escapeHtml(item.nikNip || item.nik || '-') + '</td>' +
+            '<td>' + escapeHtml(item.jamMasuk || item.masuk || '-') + '</td>' +
+            '<td>' + escapeHtml(item.jamPulang || item.pulang || '-') + '</td>' +
+          '</tr>'
+        )).join('');
+        wrapEl.classList.remove('hidden');
+      })
+      .catch(() => {
+        wrapEl.classList.add('hidden');
+        infoEl.innerHTML = '<span class="radius-out">Gagal menghubungi server cek status.</span>';
+      })
+      .finally(() => {
+        btnEl.disabled = false;
+        btnEl.textContent = '🔍 Cek Status Absen';
+      });
   }
 
   function muatDaftarUnitReg() {
@@ -920,9 +1057,9 @@
             'Akun Berhasil Diaktifkan',
             res.message || 'Akun Anda sudah aktif dan siap dipakai login absen.',
             [
-              '<b>Nama:</b> ' + payload.nama,
-              '<b>NIK/NIP:</b> ' + payload.nik,
-              '<b>Unit Kerja:</b> ' + payload.unitKerja
+              '<b>Nama:</b> ' + escapeHtml(payload.nama),
+              '<b>NIK/NIP:</b> ' + escapeHtml(payload.nik),
+              '<b>Unit Kerja:</b> ' + escapeHtml(payload.unitKerja)
             ],
             true
           );
@@ -935,8 +1072,8 @@
             'NIK/NIP Sudah Terdaftar',
             'Akun ini sudah aktif sebelumnya. Silakan langsung login untuk absen.',
             [
-              '<b>NIK/NIP:</b> ' + payload.nik,
-              '<b>Jenis Pegawai:</b> ' + payload.jenisPegawai
+              '<b>NIK/NIP:</b> ' + escapeHtml(payload.nik),
+              '<b>Jenis Pegawai:</b> ' + escapeHtml(payload.jenisPegawai)
             ],
             true
           );
@@ -1027,17 +1164,17 @@
     panggilServer('getRekapAdmin', { bulanTahun: bulan, pinAdmin: pin })
       .then(res => {
         if (res.status === 'error') {
-          box.innerHTML = '<span class="radius-out">' + res.message + '</span>';
+          box.innerHTML = '<span class="radius-out">' + escapeHtml(res.message) + '</span>';
           return showAlert(res.message, 'error');
         }
 
-        let html = '<b>Periode:</b> ' + res.bulan + ' • <b>Total Log:</b> ' + res.totalLogBulanIni + '<br><br>';
+        let html = '<b>Periode:</b> ' + escapeHtml(res.bulan) + ' • <b>Total Log:</b> ' + escapeHtml(res.totalLogBulanIni) + '<br><br>';
         html += '<b>Arsip SPTJM:</b><br>';
         if (res.arsipSptjm.length === 0) {
           html += '- Belum ada SPTJM digenerate.<br>';
         } else {
           res.arsipSptjm.forEach(a => {
-            html += '• ' + a.unit + ' (' + a.jenjang + ') — <a href="' + a.link + '" target="_blank">Buka PDF</a><br>';
+            html += '• ' + escapeHtml(a.unit) + ' (' + escapeHtml(a.jenjang) + ') — <a href="' + escapeHtml(a.link) + '" target="_blank">Buka PDF</a><br>';
           });
         }
         html += '<br><b>Absen Terbaru:</b><br>';
@@ -1045,7 +1182,7 @@
           html += '- Belum ada data absen.';
         } else {
           res.logsTerbaru.slice(0, 10).forEach(l => {
-            html += '• ' + l.tanggal + ' | ' + l.nama + ' (' + l.unit + ') — ' + l.status + ' [' + l.masuk + '/' + l.pulang + ']<br>';
+            html += '• ' + escapeHtml(l.tanggal) + ' | ' + escapeHtml(l.nama) + ' (' + escapeHtml(l.unit) + ') — ' + escapeHtml(l.status) + ' [' + escapeHtml(l.masuk) + '/' + escapeHtml(l.pulang) + ']<br>';
           });
         }
         box.innerHTML = html;
@@ -1072,7 +1209,7 @@
         if (res.status === 'success') {
           muatDataAdmin();
         } else {
-          box.innerHTML = '<span class="radius-out">' + res.message + '</span>';
+          box.innerHTML = '<span class="radius-out">' + escapeHtml(res.message) + '</span>';
         }
       })
       .catch(() => {
