@@ -376,7 +376,6 @@
       transform: scaleX(-1);
     }
 
-    /* POPUP MODAL HASIL REGISTRASI */
     @keyframes modalBackdropIn {
       from { opacity: 0; }
       to   { opacity: 1; }
@@ -611,7 +610,7 @@
     <!-- FORM CEK STATUS ABSEN (HALAMAN LOGIN) -->
     <div id="formCekStatus" class="content hidden">
       <div class="section-intro">
-        Cek status absen berdasarkan <b>NIP/NIK</b> atau <b>Nama Lengkap</b> yang valid. Data ditarik dari <code>Log_Absensi</code> ke sheet <code>Cek_Status_Absen</code> lalu ditampilkan di bawah.
+        Cek status absen berdasarkan <b>NIP/NIK</b> atau <b>Nama Lengkap</b> yang valid. Data dibaca langsung dari <code>Log_Absensi</code> (tanpa antrean sheet) dan ditampilkan ringkas di bawah.
       </div>
       <div class="form-group">
         <label>NIP / NIK atau Nama Lengkap</label>
@@ -644,7 +643,7 @@
           <tbody id="cekStatusTbody"></tbody>
         </table>
       </div>
-      <div class="auth-footer">Sumber rekap: Sheet Cek_Status_Absen (dari Log_Absensi)</div>
+      <div class="auth-footer">Sumber rekap: Langsung dari Log_Absensi (aman cek bersamaan)</div>
     </div>
 
     <!-- FORM ADMIN -->
@@ -827,14 +826,13 @@
 
   function bukaCekStatusSaya() {
     if (!currentUser) return;
+    const nikUser = currentUser.nik;
     logout();
     switchTab('cek');
-    document.getElementById('cekQuery').value = currentUser.nik;
-    const now = new Date();
-    const parts = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Makassar' }).split('-');
-    document.getElementById('cekTahun').value = parts[0] || '';
-    document.getElementById('cekBulan').value = parts[1] || '';
-    document.getElementById('cekTanggal').value = parts[2] || '';
+    document.getElementById('cekQuery').value = nikUser;
+    document.getElementById('cekTanggal').value = '';
+    document.getElementById('cekBulan').value = '';
+    document.getElementById('cekTahun').value = '';
     muatCekStatusAbsen();
   }
 
@@ -856,8 +854,8 @@
     }
 
     btnEl.disabled = true;
-    btnEl.textContent = 'Menarik Data...';
-    infoEl.innerHTML = '⏳ Menarik data dari <code>Log_Absensi</code> ke <code>Cek_Status_Absen</code>...';
+    btnEl.textContent = 'Memuat Riwayat...';
+    infoEl.innerHTML = '⏳ Memuat riwayat absen langsung dari <code>Log_Absensi</code>...';
 
     panggilServer('cekStatusAbsen', { query, tanggal, bulan, tahun })
       .then(res => {
@@ -1428,3 +1426,4 @@
 </script>
 </body>
 </html>
+
