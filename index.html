@@ -7,12 +7,15 @@
   <style>
     :root {
       --navy: #0f3d68;
+      --navy-deep: #0b2d4d;
       --blue: #1d4ed8;
+      --blue-bright: #2563eb;
       --blue-dark: #1e3a8a;
       --blue-soft: #eff6ff;
       --slate-900: #0f172a;
       --slate-700: #334155;
       --slate-500: #64748b;
+      --slate-300: #cbd5e1;
       --slate-200: #e2e8f0;
       --slate-100: #f1f5f9;
       --slate-50: #f8fafc;
@@ -32,77 +35,84 @@
       padding: 0;
       width: 100%;
       min-height: 100dvh;
-      background: radial-gradient(circle at top, #dbeafe 0%, #e2e8f0 55%, #cbd5e1 100%);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(29, 78, 216, 0.28) 0%, transparent 46%),
+        linear-gradient(135deg, #0d3b66 0%, #155382 48%, #2176a5 100%);
       color: var(--slate-900);
       overflow-x: hidden;
     }
 
-    .app-container {
-      width: 100%;
-      max-width: 480px;
+    .page-shell {
       min-height: 100dvh;
-      margin: 0 auto;
-      background: #ffffff;
+      width: 100%;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px 28px;
     }
 
-    @media (min-width: 520px) {
-      body {
-        padding: 20px 16px;
-      }
-      .app-container {
-        min-height: auto;
-        border-radius: 18px;
-        overflow: hidden;
-        border: 1px solid rgba(15, 61, 104, 0.12);
-        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+    /* ===== LAYOUT 2 KOLOM HALAMAN DEPAN (AUTH) ===== */
+    .split-layout {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 820px) {
+      .split-layout {
+        grid-template-columns: 1.02fr 1fr;
+        gap: 28px;
       }
     }
 
-    .header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
-      color: #ffffff;
-      padding: 20px 18px 18px;
-      text-align: center;
+    /* KARTU KIRI: IDENTITAS DINAS */
+    .hero-card {
       position: relative;
-    }
-
-    .header-pill {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      margin-bottom: 10px;
-    }
-
-    .brand-row {
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 28px 26px 24px;
+      color: #ffffff;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(15, 61, 104, 0.36) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 22px 48px rgba(7, 25, 45, 0.34);
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      text-align: left;
-      margin-bottom: 6px;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 290px;
     }
 
-    .logo-frame {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
+    @media (min-width: 820px) {
+      .hero-card {
+        padding: 34px 30px 26px;
+        min-height: 520px;
+      }
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-frame-hero {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
       background: #ffffff;
-      padding: 5px;
+      padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.28);
+      box-shadow: 0 10px 24px rgba(7, 25, 45, 0.3);
+      margin-bottom: 18px;
     }
 
-    .logo-frame img {
+    .logo-frame-hero img {
       width: 100%;
       height: 100%;
       object-fit: contain;
@@ -110,93 +120,205 @@
     }
 
     .logo-fallback {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--navy);
       text-align: center;
       line-height: 1.15;
     }
 
-    .header h2 {
+    .hero-instansi {
       margin: 0;
-      font-size: clamp(17px, 4.8vw, 20px);
-      font-weight: 700;
+      font-size: clamp(20px, 2.8vw, 25px);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .hero-kab {
+      margin: 4px 0 22px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      color: rgba(255, 255, 255, 0.9);
+      text-transform: uppercase;
+    }
+
+    .hero-app-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
       letter-spacing: 0.4px;
     }
 
-    .header p {
-      margin: 3px 0 0;
-      font-size: clamp(11px, 3vw, 12px);
-      opacity: 0.92;
+    .hero-app-sub {
+      margin: 4px 0 14px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
     }
 
     .jam-wita {
-      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 12px;
       font-weight: 600;
-      color: #dbeafe;
-      background: rgba(15, 23, 42, 0.25);
-      display: inline-block;
-      padding: 4px 12px;
+      color: #eaf4ff;
+      background: rgba(11, 45, 77, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 12px;
       border-radius: 8px;
     }
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--slate-200);
-      background: var(--slate-50);
+    .hero-illustration {
+      position: absolute;
+      right: 12px;
+      bottom: 62px;
+      width: 170px;
+      opacity: 0.16;
+      pointer-events: none;
+      z-index: 1;
     }
 
-    .tab {
-      flex: 1 1 46%;
-      padding: 9px 6px;
+    .hero-help {
+      position: relative;
+      z-index: 2;
+      margin-top: 26px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(11, 45, 77, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .hero-help-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .hero-help-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .hero-help-links {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.45;
+    }
+
+    .hero-help-links button.link-inline {
+      width: auto;
+      padding: 0;
+      margin: 0;
+      background: none;
+      border: none;
+      color: #bae6fd;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* KARTU KANAN: FORM LOGIN / AKTIVASI / CEK STATUS / ADMIN */
+    .auth-card {
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(7, 25, 45, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tabs-top {
+      display: flex;
+      border-bottom: 1px solid var(--slate-200);
+      background: #ffffff;
+    }
+
+    .tab-top {
+      flex: 1;
+      padding: 15px 10px;
       text-align: center;
       cursor: pointer;
-      font-weight: 600;
-      font-size: 12.5px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
       color: var(--slate-500);
-      border-radius: 10px;
+      border-bottom: 3px solid transparent;
       transition: all 0.18s ease;
     }
 
-    .tab:hover {
-      background: var(--slate-100);
+    .tab-top:hover {
       color: var(--slate-900);
+      background: var(--slate-50);
     }
 
-    .tab.active {
-      color: #ffffff;
-      background: var(--blue);
-      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.24);
+    .tab-top.active {
+      color: var(--navy);
+      border-bottom-color: var(--blue-bright);
     }
 
     .content {
-      padding: 18px 16px 22px;
+      padding: 20px 22px 22px;
       flex: 1;
     }
 
     .section-intro {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
       background: var(--blue-soft);
       border: 1px solid #bfdbfe;
       color: var(--blue-dark);
-      border-radius: 12px;
-      padding: 11px 13px;
+      border-radius: 10px;
+      padding: 11px 12px;
       font-size: 12.5px;
       line-height: 1.45;
       margin-bottom: 16px;
+    }
+
+    .intro-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
 
     .form-group {
       margin-bottom: 14px;
     }
 
-    .filter-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
     }
 
     label {
@@ -208,35 +330,73 @@
       letter-spacing: 0.2px;
     }
 
+    .label-row label {
+      margin-bottom: 0;
+    }
+
+    .link-forgot {
+      width: auto;
+      padding: 0;
+      margin: 0;
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue);
+      cursor: pointer;
+    }
+
+    .link-forgot:hover {
+      text-decoration: underline;
+    }
+
+    .input-icon-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 12px;
+      font-size: 14px;
+      color: var(--slate-500);
+      pointer-events: none;
+    }
+
+    .input-icon-wrap input,
+    .input-icon-wrap select {
+      padding-left: 36px;
+    }
+
     input, select {
       width: 100%;
-      padding: 12px 13px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 11px;
-      font-size: 15px;
-      background: var(--slate-50);
+      padding: 11px 13px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 9px;
+      font-size: 14.5px;
+      background: #ffffff;
       color: var(--slate-900);
-      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     input:focus, select:focus {
       outline: none;
-      background: #ffffff;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+      border-color: var(--blue-bright);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
 
     button {
       width: 100%;
-      padding: 13px 14px;
+      padding: 12px 14px;
       border: none;
-      border-radius: 11px;
-      font-size: 14.5px;
+      border-radius: 9px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       margin-top: 8px;
       touch-action: manipulation;
-      transition: transform 0.12s ease, filter 0.15s ease;
+      transition: transform 0.12s ease, filter 0.15s ease, background-color 0.15s ease;
     }
 
     button:active:not(:disabled) {
@@ -253,11 +413,124 @@
       cursor: not-allowed;
     }
 
-    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: #fff; box-shadow: 0 6px 14px rgba(29, 78, 216, 0.22); }
+    .btn-primary { background: linear-gradient(135deg, var(--blue-bright), var(--blue-dark)); color: #fff; box-shadow: 0 6px 14px rgba(29, 78, 216, 0.22); }
     .btn-success { background: var(--emerald); color: #fff; box-shadow: 0 6px 14px rgba(5, 150, 105, 0.2); }
     .btn-warning { background: var(--amber); color: #fff; }
     .btn-dark    { background: var(--slate-700); color: #fff; }
     .btn-danger  { background: var(--rose); color: #fff; margin-top: 20px; }
+
+    .divider-atau {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0 12px;
+      color: var(--slate-500);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .divider-atau::before,
+    .divider-atau::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--slate-200);
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      margin-top: 0;
+      padding: 10px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--slate-700);
+      background: #ffffff;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 9px;
+    }
+
+    .btn-outline:hover {
+      background: var(--slate-50);
+      border-color: var(--blue-bright);
+      color: var(--navy);
+    }
+
+    .btn-back-login {
+      width: auto;
+      padding: 6px 10px;
+      margin: 0 0 12px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+
+    .page-footer-note {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.7px;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: uppercase;
+    }
+
+    /* ===== HALAMAN UTAMA ABSENSI (SETELAH LOGIN) ===== */
+    .absen-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 61, 104, 0.12);
+      box-shadow: 0 18px 40px rgba(7, 25, 45, 0.3);
+    }
+
+    .header-absen {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: #ffffff;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-frame-sm {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-frame-sm img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .header-absen h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .header-absen p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      opacity: 0.9;
+    }
 
     .card-profil {
       background: var(--slate-50);
@@ -291,7 +564,9 @@
       border-radius: 11px;
       font-size: 13px;
       font-weight: 500;
-      margin: 12px 16px 0;
+      margin: 0 0 14px;
+      width: 100%;
+      max-width: 960px;
       display: none;
       line-height: 1.45;
     }
@@ -343,7 +618,7 @@
     }
 
     .auth-footer {
-      margin-top: 18px;
+      margin-top: 16px;
       padding-top: 12px;
       border-top: 1px dashed var(--slate-200);
       text-align: center;
@@ -401,7 +676,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 390px;
+      max-width: 410px;
       background: #ffffff;
       border-radius: 18px;
       padding: 24px 20px 20px;
@@ -414,6 +689,7 @@
     .modal-card.success   { border-top: 5px solid var(--emerald); }
     .modal-card.duplicate { border-top: 5px solid var(--amber); }
     .modal-card.error     { border-top: 5px solid var(--rose); }
+    .modal-card.info      { border-top: 5px solid var(--blue); }
 
     .modal-icon {
       width: 58px;
@@ -430,6 +706,7 @@
     .modal-icon.success   { background: #dcfce7; color: #166534; }
     .modal-icon.duplicate { background: #fef3c7; color: #b45309; }
     .modal-icon.error     { background: #fee2e2; color: #991b1b; }
+    .modal-icon.info      { background: #dbeafe; color: #1e40af; }
 
     .modal-badge {
       display: inline-block;
@@ -445,6 +722,7 @@
     .modal-badge.success   { background: #dcfce7; color: #166534; }
     .modal-badge.duplicate { background: #fef3c7; color: #92400e; }
     .modal-badge.error     { background: #fee2e2; color: #991b1b; }
+    .modal-badge.info      { background: #dbeafe; color: #1e40af; }
 
     .modal-card h3 {
       margin: 0 0 8px;
@@ -452,7 +730,7 @@
       color: var(--slate-900);
     }
 
-    .modal-card p {
+    .modal-card p, .modal-card .modal-body-text {
       margin: 0 0 14px;
       font-size: 13.5px;
       line-height: 1.5;
@@ -477,273 +755,360 @@
 </head>
 <body>
 
-<div class="app-container">
-  <div class="header">
-    <div class="header-pill">SISTEM KEHADIRAN RESMI</div>
-    <div class="brand-row">
-      <div class="logo-frame">
+<div class="page-shell">
+  <!-- NOTIFIKASI GLOBAL -->
+  <div id="alertBox" class="alert"></div>
+
+  <!-- HALAMAN DEPAN 2 KOLOM (AUTH) -->
+  <div id="authSection" style="width:100%; max-width:960px;">
+    <div class="split-layout">
+
+      <!-- KOLOM KIRI: IDENTITAS DINAS PKO -->
+      <div class="hero-card">
+        <div class="hero-top">
+          <div class="logo-frame-hero">
+            <img
+              src="./logo-dinas-pko"
+              alt="Logo Kabupaten Sikka"
+              onload="this.nextElementSibling.classList.add('hidden')"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden')"
+            >
+            <span class="logo-fallback">KAB.<br>SIKKA</span>
+          </div>
+
+          <h1 class="hero-instansi">Dinas Pendidikan<br>Kepemudaan &amp; Olahraga</h1>
+          <div class="hero-kab">Kabupaten Sikka</div>
+
+          <div class="hero-app-title">E-ABSENSI DINAS PKO</div>
+          <div class="hero-app-sub">Sistem Kehadiran Resmi • PAUD • SD • SMP • Dinas</div>
+
+          <div class="jam-wita" id="jamWita">Memuat waktu WITA...</div>
+        </div>
+
+        <!-- Ilustrasi garis gedung sekolah/dinas transparan -->
+        <svg class="hero-illustration" viewBox="0 0 160 120" fill="none" stroke="white" stroke-width="3">
+          <path d="M16 112V48h28V30l36-18 36 18v18h28v64H16z"/>
+          <path d="M62 112V82h36v30"/>
+          <rect x="28" y="60" width="10" height="12"/>
+          <rect x="44" y="60" width="10" height="12"/>
+          <rect x="28" y="80" width="10" height="12"/>
+          <rect x="44" y="80" width="10" height="12"/>
+          <rect x="106" y="60" width="10" height="12"/>
+          <rect x="122" y="60" width="10" height="12"/>
+          <rect x="106" y="80" width="10" height="12"/>
+          <rect x="122" y="80" width="10" height="12"/>
+          <rect x="66" y="54" width="10" height="12"/>
+          <rect x="84" y="54" width="10" height="12"/>
+          <circle cx="80" cy="34" r="8"/>
+          <path d="M80 12V2m0 0h14l-4 5 4 5H80"/>
+        </svg>
+
+        <div class="hero-help">
+          <div class="hero-help-icon">?</div>
+          <div>
+            <div class="hero-help-title">Butuh Bantuan?</div>
+            <div class="hero-help-links">
+              <button type="button" class="link-inline" onclick="bukaLupaSandi()">Hubungi Admin Dinas PKO Sikka</button>
+              &nbsp;|&nbsp;
+              <button type="button" class="link-inline" onclick="bukaPanduanAbsensi()">Panduan Absensi</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN: KARTU LOGIN, AKTIVASI, CEK STATUS & ADMIN -->
+      <div class="auth-card">
+        <div class="tabs-top">
+          <div class="tab-top active" id="tabLogin" onclick="switchTab('login')">Login Pegawai</div>
+          <div class="tab-top" id="tabReg" onclick="switchTab('reg')">Aktivasi Akun</div>
+        </div>
+        <!-- Tab tersembunyi agar kompatibel dengan logika switchTab() -->
+        <div id="tabCek" class="hidden"></div>
+        <div id="tabAdmin" class="hidden"></div>
+
+        <!-- FORM LOGIN -->
+        <div id="formLogin" class="content">
+          <div class="section-intro">
+            <span class="intro-dot">i</span>
+            <div>
+              Masuk menggunakan <b>NIK/NIP</b>, <b>Jenis Pegawai</b>, dan kata sandi akun yang sudah diaktivasi. Jika lupa kata sandi, hubungi Admin Dinas PKO untuk reset via menu <b>Reset Password User</b>.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>NIK / NIP</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">👤</span>
+              <input type="text" id="loginNik" inputmode="numeric" maxlength="18" pattern="[0-9]*" oninput="filterAngka(this, 18)" placeholder="Contoh: 199110262024211020">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Jenis Pegawai</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">🗂️</span>
+              <select id="loginJenis">
+                <option value="">-- Pilih Jenis Pegawai --</option>
+                <option value="Pegawai Dinas PKO">Pegawai Dinas PKO</option>
+                <option value="Kepsek Definitif">Kepsek Definitif</option>
+                <option value="ASN Guru PNS">ASN Guru PNS</option>
+                <option value="ASN GURU PPPK">ASN GURU PPPK</option>
+                <option value="PPPK TEKNIS">PPPK TEKNIS</option>
+                <option value="PPPK GURU-PW">PPPK GURU-PW</option>
+                <option value="PPPK TEKNIS-PW">PPPK TEKNIS-PW</option>
+                <option value="Guru Honor">Guru Honor</option>
+                <option value="Tendik Honor">Tendik Honor</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="loginPass">Kata Sandi</label>
+              <button type="button" class="link-forgot" onclick="bukaLupaSandi()">Lupa Kata Sandi?</button>
+            </div>
+            <input type="password" id="loginPass" placeholder="Masukkan kata sandi" onkeydown="if(event.key==='Enter') handleLogin()">
+          </div>
+
+          <button type="button" class="btn-primary" onclick="handleLogin()">➜] &nbsp;MASUK SEBAGAI PEGAWAI</button>
+
+          <div class="divider-atau">atau</div>
+
+          <div class="quick-actions">
+            <button type="button" class="btn-outline" onclick="switchTab('cek')">Cek Status Kehadiran</button>
+            <button type="button" class="btn-outline" onclick="switchTab('admin')">Login Admin Dinas</button>
+          </div>
+        </div>
+
+        <!-- FORM REGISTRASI -->
+        <div id="formReg" class="content hidden">
+          <div class="section-intro">
+            <span class="intro-dot">i</span>
+            <div>Aktivasi mandiri satuan pendidikan &amp; pegawai dinas pendidikan.</div>
+          </div>
+          <div class="form-group">
+            <label>NIK / NIP</label>
+            <input type="text" id="regNik" inputmode="numeric" maxlength="18" pattern="[0-9]*" oninput="filterAngka(this, 18)" placeholder="Masukkan 16 digit NIK atau 18 digit NIP">
+          </div>
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="regNama" placeholder="Nama lengkap pegawai / kepsek">
+          </div>
+          <div class="form-group">
+            <label>Unit Kerja / Sekolah</label>
+            <select id="regUnit" onchange="onRegUnitChange()">
+              <option value="">-- Memuat daftar unit kerja... --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Jenjang</label>
+            <select id="regJenjang">
+              <option value="">-- Pilih Jenjang --</option>
+              <option value="Dinas PKO">Dinas PKO</option>
+              <option value="PAUD">PAUD</option>
+              <option value="SD">SD</option>
+              <option value="SMP">SMP</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Jenis Pegawai</label>
+            <select id="regJenis">
+              <option value="">-- Pilih Jenis Pegawai --</option>
+              <option value="Pegawai Dinas PKO">Pegawai Dinas PKO</option>
+              <option value="Kepsek Definitif">Kepsek Definitif</option>
+              <option value="ASN Guru PNS">ASN Guru PNS</option>
+              <option value="ASN GURU PPPK">ASN GURU PPPK</option>
+              <option value="PPPK TEKNIS">PPPK TEKNIS</option>
+              <option value="PPPK GURU-PW">PPPK GURU-PW</option>
+              <option value="PPPK TEKNIS-PW">PPPK TEKNIS-PW</option>
+              <option value="Guru Honor">Guru Honor</option>
+              <option value="Tendik Honor">Tendik Honor</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Email Pimpinan (Wajib @gmail.com)</label>
+            <input type="email" id="regEmailKepsek" pattern="[a-zA-Z0-9._%+-]+@gmail\.com" placeholder="email.sekolah@gmail.com">
+          </div>
+          <div class="form-group">
+            <label>Nama Pimpinan</label>
+            <input type="text" id="regNamaKepsek" placeholder="Nama Kepala Sekolah / Pimpinan Unit">
+          </div>
+          <div class="form-group">
+            <label>NIP Pimpinan</label>
+            <input type="text" id="regNipKepsek" inputmode="numeric" maxlength="18" pattern="[0-9]*" oninput="filterAngka(this, 18)" placeholder="18 digit NIP Kepala Sekolah (opsional jika kosong)">
+          </div>
+          <div class="form-group">
+            <label>Buat Kata Sandi Baru</label>
+            <input type="password" id="regPass" minlength="8" placeholder="Minimal 8 karakter">
+          </div>
+          <button type="button" class="btn-success" onclick="handleRegister()">Daftar &amp; Aktifkan Akun</button>
+          <div class="auth-footer">Pastikan Unit Kerja sesuai daftar Master Lokasi agar radius GPS terbaca</div>
+        </div>
+
+        <!-- FORM CEK STATUS ABSEN -->
+        <div id="formCekStatus" class="content hidden">
+          <button type="button" class="btn-back-login" onclick="switchTab('login')">← Kembali ke Login Pegawai</button>
+          <div class="section-intro">
+            <span class="intro-dot">i</span>
+            <div>Cek status absen berdasarkan <b>NIP/NIK</b> atau <b>Nama Lengkap</b> yang valid. Data dibaca langsung dari <code>Log_Absensi</code>.</div>
+          </div>
+          <div class="form-group">
+            <label>NIP / NIK atau Nama Lengkap</label>
+            <input type="text" id="cekQuery" placeholder="Contoh: 199110262024211020 atau Nama Lengkap">
+          </div>
+          <div class="form-group">
+            <label>Rentang Tanggal (Opsional)</label>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div>
+                <small style="display:block; color:#64748b; margin-bottom:4px;">Dari Tanggal</small>
+                <input type="date" id="cekTglMulai">
+              </div>
+              <div>
+                <small style="display:block; color:#64748b; margin-bottom:4px;">Sampai Tanggal</small>
+                <input type="date" id="cekTglAkhir">
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" id="btnCekStatus" onclick="muatCekStatusAbsen()">🔍 Cek Status Absen</button>
+
+          <div id="cekStatusInfo" class="status-box" style="margin-top:14px;">
+            Masukkan <b>NIP/NIK</b> atau <b>Nama Lengkap</b> yang valid lalu klik <b>Cek Status Absen</b>.
+          </div>
+          <div class="table-wrap hidden" id="cekStatusTableWrap">
+            <table class="rekap-status">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama</th>
+                  <th>NIP/NIK</th>
+                  <th>Absen Masuk</th>
+                  <th>Pulang</th>
+                </tr>
+              </thead>
+              <tbody id="cekStatusTbody"></tbody>
+            </table>
+          </div>
+          <div class="auth-footer">Hasil Rekapan Absen Kehadiran Pegawai</div>
+        </div>
+
+        <!-- FORM ADMIN (TERKUNCI PIN/TOKEN) -->
+        <div id="formAdmin" class="content hidden">
+          <button type="button" class="btn-back-login" onclick="switchTab('login')">← Kembali ke Login Pegawai</button>
+          <div class="section-intro">
+            <span class="intro-dot">i</span>
+            <div>Panel khusus Admin Dinas PKO. Masukkan <b>PIN / Token Admin</b> terlebih dahulu untuk membuka menu periode, rekap, SPTJM, dan monitoring.</div>
+          </div>
+
+          <div id="adminLockBox">
+            <div class="form-group">
+              <label>Kode PIN / Token Admin</label>
+              <input type="password" id="adminPin" placeholder="Masukkan PIN / Token Admin" onkeydown="if(event.key==='Enter') bukaAksesAdmin()">
+            </div>
+            <button type="button" class="btn-primary" id="btnBukaAdmin" onclick="bukaAksesAdmin()">🔓 Buka Panel Admin</button>
+            <div id="adminLockMsg" class="status-box hidden" style="margin-top:12px;"></div>
+          </div>
+
+          <div id="adminPanelUnlocked" class="hidden">
+            <div class="status-box" style="background:#dcfce7; border-color:#bbf7d0; color:#166534; font-weight:600;">
+              ✅ Akses Admin terbuka. Silakan pilih periode atau menu di bawah ini.
+            </div>
+            <div class="form-group">
+              <label>Periode Bulan-Tahun</label>
+              <input type="text" id="adminBulan" placeholder="Contoh: 12-2026 (kosongkan = bulan ini)">
+            </div>
+            <button type="button" class="btn-primary" onclick="muatDataAdmin()">📊 Muat Rekap &amp; Arsip SPTJM</button>
+            <button type="button" class="btn-warning" onclick="prosesSPTJMWeb()">📄 Generate SPTJM Periode Ini</button>
+            <a class="btn-warning" href="./monitoring.html" style="display:block; text-align:center; text-decoration:none; padding:12px 14px; border-radius:9px; font-size:14px; font-weight:700; margin-top:8px;">📊 Dashboard Monitoring Pimpinan</a>
+
+            <div id="adminHasil" class="status-box" style="margin-top:14px;">
+              Pilih periode lalu klik <b>Muat Rekap &amp; Arsip SPTJM</b> atau <b>Generate SPTJM Periode Ini</b>.
+            </div>
+            <button type="button" class="btn-danger" style="margin-top:10px;" onclick="kunciPanelAdmin()">🔒 Kunci Kembali Panel Admin</button>
+          </div>
+
+          <div class="auth-footer">Akses terbatas Admin Dinas PKO Kab. Sikka</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="page-footer-note">
+      Satu Data Pendidikan Indonesia &nbsp;|&nbsp; Dinas PKO Kabupaten Sikka
+    </div>
+  </div>
+
+  <!-- HALAMAN UTAMA ABSENSI (SETELAH LOGIN) -->
+  <div id="absenSection" class="absen-shell hidden">
+    <div class="header-absen">
+      <div class="logo-frame-sm">
         <img
           src="./logo-dinas-pko"
           alt="Logo Kabupaten Sikka"
           onload="this.nextElementSibling.classList.add('hidden')"
           onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden')"
         >
-        <span class="logo-fallback">KAB.<br>SIKKA</span>
+        <span class="logo-fallback" style="font-size:8px;">KAB.<br>SIKKA</span>
       </div>
-
       <div>
         <h2>E-ABSENSI DINAS PKO</h2>
-        <p>Pemerintah Kabupaten Sikka • PAUD • SD • SMP • Dinas</p>
+        <p>Pemerintah Kabupaten Sikka</p>
       </div>
     </div>
-    <div class="jam-wita" id="jamWita">Memuat waktu WITA...</div>
-  </div>
 
-  <!-- NOTIFIKASI -->
-  <div id="alertBox" class="alert"></div>
-
-  <!-- HALAMAN AUTH (LOGIN, REGISTRASI, CEK STATUS & ADMIN) -->
-  <div id="authSection">
-    <div class="tabs">
-      <div class="tab active" id="tabLogin" onclick="switchTab('login')">Login Absen</div>
-      <div class="tab" id="tabReg" onclick="switchTab('reg')">Aktivasi Akun</div>
-      <div class="tab" id="tabCek" onclick="switchTab('cek')">Cek Status</div>
-      <div class="tab" id="tabAdmin" onclick="switchTab('admin')">Admin Dinas</div>
-    </div>
-
-    <!-- FORM LOGIN -->
-    <div id="formLogin" class="content">
-      <div class="section-intro">
-        Masuk menggunakan <b>NIK/NIP</b>, <b>Jenis Pegawai</b>, dan kata sandi akun yang sudah diaktivasi. Jika lupa kata sandi, hubungi Admin Dinas PKO untuk reset via menu <b>Reset Password User</b>.
+    <div class="content">
+      <div class="card-profil">
+        <span class="badge" id="pJenjang">-</span>
+        <span class="badge" id="pJenis" style="background:#e0e7ff; color:#3730a3;">-</span>
+        <h3 id="pNama">Nama Pegawai</h3>
+        <div style="font-size:13px; color:#475569;" id="pNik">NIK/NIP: -</div>
+        <div style="font-size:13px; font-weight:600; color:#0f4c81; margin-top:4px;" id="pUnit">Unit Kerja: -</div>
+        <button type="button" class="btn-dark" style="margin-top:10px; padding:9px 12px; font-size:12.5px;" onclick="bukaCekStatusSaya()">📋 Cek Status Absen Saya</button>
       </div>
+
       <div class="form-group">
-        <label>NIK / NIP</label>
-        <input type="text" id="loginNik" inputmode="numeric" maxlength="18" pattern="[0-9]*" oninput="filterAngka(this, 18)" placeholder="Masukkan 16 digit NIK atau 18 digit NIP">
-      </div>
-      <div class="form-group">
-        <label>Jenis Pegawai (Kunci Login)</label>
-        <select id="loginJenis">
-          <option value="">-- Pilih Jenis Pegawai --</option>
-          <option value="Pegawai Dinas PKO">Pegawai Dinas PKO</option>
-          <option value="Kepsek Definitif">Kepsek Definitif</option>
-          <option value="ASN Guru PNS">ASN Guru PNS</option>
-          <option value="ASN GURU PPPK">ASN GURU PPPK</option>
-          <option value="PPPK TEKNIS">PPPK TEKNIS</option>
-          <option value="PPPK GURU-PW">PPPK GURU-PW</option>
-          <option value="PPPK TEKNIS-PW">PPPK TEKNIS-PW</option>
-          <option value="Guru Honor">Guru Honor</option>
-          <option value="Tendik Honor">Tendik Honor</option>
+        <label>Status Kehadiran Hari Ini</label>
+        <select id="statusKehadiran" onchange="onStatusKehadiranChange()">
+          <option value="Hadir">Hadir</option>
+          <option value="Izin">Izin</option>
+          <option value="Sakit">Sakit</option>
+          <option value="Dinas Luar">Dinas Luar</option>
         </select>
       </div>
-      <div class="form-group">
-        <label>Kata Sandi</label>
-        <input type="password" id="loginPass" placeholder="Masukkan kata sandi">
-      </div>
-      <button type="button" class="btn-primary" onclick="handleLogin()">Masuk ke Sistem Absensi</button>
-      <div class="auth-footer">Dinas Pendidikan, Kepemudaan dan Olahraga Kab. Sikka</div>
-    </div>
 
-    <!-- FORM REGISTRASI -->
-    <div id="formReg" class="content hidden">
-      <div class="section-intro">
-        Aktivasi mandiri satuan pendidikan & pegawai dinas pendidikan.
+      <div class="status-box" id="gpsStatus">
+        📍 Memeriksa titik lokasi GPS dan radius unit kerja...
       </div>
-      <div class="form-group">
-        <label>NIK / NIP</label>
-        <input type="text" id="regNik" inputmode="numeric" maxlength="18" pattern="[0-9]*" oninput="filterAngka(this, 18)" placeholder="Masukkan 16 digit NIK atau 18 digit NIP">
-      </div>
-      <div class="form-group">
-        <label>Nama Lengkap</label>
-        <input type="text" id="regNama" placeholder="Nama lengkap pegawai / kepsek">
-      </div>
-      <div class="form-group">
-        <label>Unit Kerja / Sekolah</label>
-        <select id="regUnit" onchange="onRegUnitChange()">
-          <option value="">-- Memuat daftar unit kerja... --</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Jenjang</label>
-        <select id="regJenjang">
-          <option value="">-- Pilih Jenjang --</option>
-          <option value="Dinas PKO">Dinas PKO</option>
-          <option value="PAUD">PAUD</option>
-          <option value="SD">SD</option>
-          <option value="SMP">SMP</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Jenis Pegawai</label>
-        <select id="regJenis">
-          <option value="">-- Pilih Jenis Pegawai --</option>
-          <option value="Pegawai Dinas PKO">Pegawai Dinas PKO</option>
-          <option value="Kepsek Definitif">Kepsek Definitif</option>
-          <option value="ASN Guru PNS">ASN Guru PNS</option>
-          <option value="ASN GURU PPPK">ASN GURU PPPK</option>
-          <option value="PPPK TEKNIS">PPPK TEKNIS</option>
-          <option value="PPPK GURU-PW">PPPK GURU-PW</option>
-          <option value="PPPK TEKNIS-PW">PPPK TEKNIS-PW</option>
-          <option value="Guru Honor">Guru Honor</option>
-          <option value="Tendik Honor">Tendik Honor</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Email Pimpinan (Wajib @gmail.com)</label>
-        <input type="email" id="regEmailKepsek" pattern="[a-zA-Z0-9._%+-]+@gmail\.com" placeholder="email.sekolah@gmail.com">
-      </div>
-      <div class="form-group">
-        <label>Nama Pimpinan</label>
-        <input type="text" id="regNamaKepsek" placeholder="Nama Kepala Sekolah / Pimpinan Unit">
-      </div>
-      <div class="form-group">
-        <label>NIP Pimpinan</label>
-        <input type="text" id="regNipKepsek" inputmode="numeric" maxlength="18" pattern="[0-9]*" oninput="filterAngka(this, 18)" placeholder="18 digit NIP Kepala Sekolah (opsional jika kosong)">
-      </div>
-      <div class="form-group">
-        <label>Buat Kata Sandi Baru</label>
-        <input type="password" id="regPass" minlength="8" placeholder="Minimal 8 karakter">
-      </div>
-      <button type="button" class="btn-success" onclick="handleRegister()">Daftar & Aktifkan Akun</button>
-      <div class="auth-footer">Pastikan Unit Kerja sesuai daftar Master Lokasi agar radius GPS terbaca</div>
-    </div>
 
-    <!-- FORM CEK STATUS ABSEN (HALAMAN LOGIN) -->
-    <div id="formCekStatus" class="content hidden">
-      <div class="section-intro">
-        Cek status absen berdasarkan <b>NIP/NIK</b> atau <b>Nama Lengkap</b> yang valid. Data dibaca langsung dari <code>Log_Absensi</code>.
-      </div>
-      <div class="form-group">
-        <label>NIP / NIK atau Nama Lengkap</label>
-        <input type="text" id="cekQuery" placeholder="Contoh: 199110262024211020 atau Nama Lengkap">
-      </div>
-      <div class="form-group">
-        <label>Rentang Tanggal (Opsional)</label>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <div>
-            <small style="display:block; color:#64748b; margin-bottom:4px;">Dari Tanggal</small>
-            <input type="date" id="cekTglMulai">
-          </div>
-          <div>
-            <small style="display:block; color:#64748b; margin-bottom:4px;">Sampai Tanggal</small>
-            <input type="date" id="cekTglAkhir">
-          </div>
+      <!-- BLOK KAMERA SELFIE LANGSUNG -->
+      <div id="blokKameraSelfie">
+        <label>1. Foto Selfie Kamera Langsung (Wajib Sebelum Absen)</label>
+        <div class="camera-box">
+          <video id="videoCam" class="mirror" autoplay playsinline muted></video>
+          <canvas id="canvasFoto" class="hidden"></canvas>
+          <img id="imgPreview" class="preview-img hidden" alt="Hasil Selfie">
         </div>
-      </div>
-      <button type="button" class="btn-primary" id="btnCekStatus" onclick="muatCekStatusAbsen()">🔍 Cek Status Absen</button>
-
-      <div id="cekStatusInfo" class="status-box" style="margin-top:14px;">
-        Masukkan <b>NIP/NIK</b> atau <b>Nama Lengkap</b> yang valid lalu klik <b>Cek Status Absen</b>.
-      </div>
-      <div class="table-wrap hidden" id="cekStatusTableWrap">
-        <table class="rekap-status">
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>Nama</th>
-              <th>NIP/NIK</th>
-              <th>Absen Masuk</th>
-              <th>Pulang</th>
-            </tr>
-          </thead>
-          <tbody id="cekStatusTbody"></tbody>
-        </table>
-      </div>
-      <div class="auth-footer">Hasil Rekapan Absen Kehadiran Pegawai</div>
-    </div>
-
-    <!-- FORM ADMIN -->
-    <div id="formAdmin" class="content hidden">
-      <div class="section-intro">
-        Panel khusus Admin Dinas PKO. Masukkan <b>ID Otorisasi</b> terlebih dahulu untuk membuka menu periode, rekap, SPTJM, dan monitoring.
+        <button type="button" class="btn-dark" id="btnAmbilFoto" disabled onclick="ambilFotoSelfie()">📸 Ambil Foto Selfie</button>
+        <button type="button" class="btn-primary hidden" id="btnUlangFoto" onclick="bukaKamera()">🔄 Foto Ulang</button>
       </div>
 
-      <!-- BLOK KUNCI PIN / TOKEN ADMIN -->
-      <div id="adminLockBox">
+      <!-- MENU ABSEN MASUK & PULANG -->
+      <div id="menuAbsenHadir" style="margin-top:14px;">
+        <label>2. Kirim Absensi (Aktif Setelah Foto Selfie &amp; Radius Sesuai)</label>
+        <button type="button" class="btn-success" id="btnMasuk" disabled onclick="kirimAbsen('MASUK')">✅ Absen Masuk</button>
+        <button type="button" class="btn-warning" id="btnPulang" disabled onclick="kirimAbsen('PULANG')">🏠 Absen Pulang</button>
+      </div>
+
+      <!-- MENU LAPOR ABSEN -->
+      <div id="menuLaporAbsen" class="hidden" style="margin-top:14px;">
         <div class="form-group">
-          <label>ID Otorisasi</label>
-          <input type="password" id="adminPin" placeholder="ID Otorisasi" onkeydown="if(event.key==='Enter') bukaAksesAdmin()">
+          <label>Keterangan (Wajib untuk Izin / Sakit / Dinas Luar)</label>
+          <input type="text" id="keteranganNonHadir" placeholder="Contoh: Surat tugas ke Maumere / Sakit demam / Keperluan keluarga">
         </div>
-        <button type="button" class="btn-primary" id="btnBukaAdmin" onclick="bukaAksesAdmin()">🔓 Buka Panel Admin</button>
-        <div id="adminLockMsg" class="status-box hidden" style="margin-top:12px;"></div>
+        <button type="button" class="btn-primary" id="btnLaporAbsen" onclick="kirimAbsen('LAPOR')">📝 Lapor Absen</button>
       </div>
 
-      <!-- MENU RAHASIA ADMIN (TERSEMBUNYI SEBELUM PIN/TOKEN BENAR) -->
-      <div id="adminPanelUnlocked" class="hidden">
-        <div class="status-box" style="background:#dcfce7; border-color:#bbf7d0; color:#166534; font-weight:600;">
-          ✅ Akses Admin terbuka. Silakan pilih periode atau menu di bawah ini.
-        </div>
-        <div class="form-group">
-          <label>Periode Bulan-Tahun</label>
-          <input type="text" id="adminBulan" placeholder="Contoh: 12-2026 (kosongkan = bulan ini)">
-        </div>
-        <button type="button" class="btn-primary" onclick="muatDataAdmin()">📊 Muat Rekap & Arsip SPTJM</button>
-        <button type="button" class="btn-warning" onclick="prosesSPTJMWeb()">📄 Generate SPTJM Periode Ini</button>
-        <a class="btn-warning" href="./monitoring.html" style="display:block; text-align:center; text-decoration:none; padding:13px 14px; border-radius:11px; font-size:14.5px; font-weight:700; margin-top:8px;">📊 Dashboard Monitoring Pimpinan</a>
-
-        <div id="adminHasil" class="status-box" style="margin-top:14px;">
-          Pilih periode lalu klik <b>Muat Rekap & Arsip SPTJM</b> atau <b>Generate SPTJM Periode Ini</b>.
-        </div>
-        <button type="button" class="btn-danger" style="margin-top:10px;" onclick="kunciPanelAdmin()">🔒 Kunci Kembali Panel Admin</button>
-      </div>
-
-      <div class="auth-footer">Akses terbatas Admin Dinas PKO Kab. Sikka</div>
+      <button type="button" class="btn-danger" onclick="logout()">Keluar Akun</button>
     </div>
-  </div>
-
-  <!-- HALAMAN UTAMA ABSENSI -->
-  <div id="absenSection" class="content hidden">
-    <div class="card-profil">
-      <span class="badge" id="pJenjang">-</span>
-      <span class="badge" id="pJenis" style="background:#e0e7ff; color:#3730a3;">-</span>
-      <h3 id="pNama">Nama Pegawai</h3>
-      <div style="font-size:13px; color:#475569;" id="pNik">NIK/NIP: -</div>
-      <div style="font-size:13px; font-weight:600; color:#0f4c81; margin-top:4px;" id="pUnit">Unit Kerja: -</div>
-      <button type="button" class="btn-dark" style="margin-top:10px; padding:9px 12px; font-size:12.5px;" onclick="bukaCekStatusSaya()">📋 Cek Status Absen Saya</button>
-    </div>
-
-    <div class="form-group">
-      <label>Status Kehadiran Hari Ini</label>
-      <select id="statusKehadiran" onchange="onStatusKehadiranChange()">
-        <option value="Hadir">Hadir</option>
-        <option value="Izin">Izin</option>
-        <option value="Sakit">Sakit</option>
-        <option value="Dinas Luar">Dinas Luar</option>
-      </select>
-    </div>
-
-    <div class="status-box" id="gpsStatus">
-      📍 Memeriksa titik lokasi GPS dan radius unit kerja...
-    </div>
-
-    <!-- BLOK KAMERA SELFIE LANGSUNG (HANYA UNTUK STATUS HADIR) -->
-    <div id="blokKameraSelfie">
-      <label>1. Foto Selfie Kamera Langsung (Wajib Sebelum Absen)</label>
-      <div class="camera-box">
-        <video id="videoCam" class="mirror" autoplay playsinline muted></video>
-        <canvas id="canvasFoto" class="hidden"></canvas>
-        <img id="imgPreview" class="preview-img hidden" alt="Hasil Selfie">
-      </div>
-      <button type="button" class="btn-dark" id="btnAmbilFoto" disabled onclick="ambilFotoSelfie()">📸 Ambil Foto Selfie</button>
-      <button type="button" class="btn-primary hidden" id="btnUlangFoto" onclick="bukaKamera()">🔄 Foto Ulang</button>
-    </div>
-
-    <!-- MENU ABSEN MASUK & PULANG (UNTUK STATUS HADIR) -->
-    <div id="menuAbsenHadir" style="margin-top:14px;">
-      <label>2. Kirim Absensi (Aktif Setelah Foto Selfie & Radius Sesuai)</label>
-      <button type="button" class="btn-success" id="btnMasuk" disabled onclick="kirimAbsen('MASUK')">✅ Absen Masuk</button>
-      <button type="button" class="btn-warning" id="btnPulang" disabled onclick="kirimAbsen('PULANG')">🏠 Absen Pulang</button>
-    </div>
-
-    <!-- MENU LAPOR ABSEN (UNTUK STATUS IZIN, SAKIT, DINAS LUAR) -->
-    <div id="menuLaporAbsen" class="hidden" style="margin-top:14px;">
-      <div class="form-group">
-        <label>Keterangan (Wajib untuk Izin / Sakit / Dinas Luar)</label>
-        <input type="text" id="keteranganNonHadir" placeholder="Contoh: Surat tugas ke Maumere / Sakit demam / Keperluan keluarga">
-      </div>
-      <button type="button" class="btn-primary" id="btnLaporAbsen" onclick="kirimAbsen('LAPOR')">📝 Lapor Absen</button>
-    </div>
-
-    <button type="button" class="btn-danger" onclick="logout()">Keluar Akun</button>
   </div>
 </div>
 
@@ -756,6 +1121,17 @@
     <p id="regModalMsg">Akun Anda sudah aktif dan proses aktivasi hanya 1 kali.</p>
     <div id="regModalMeta" class="modal-meta hidden"></div>
     <button type="button" id="regModalBtn" class="btn-success" onclick="tutupPopupRegistrasi()">Langsung Login Absen</button>
+  </div>
+</div>
+
+<!-- POPUP INFO: LUPA KATA SANDI & PANDUAN ABSENSI -->
+<div id="infoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+  <div class="modal-card info">
+    <div class="modal-icon info">i</div>
+    <div id="infoModalBadge" class="modal-badge info">Informasi</div>
+    <h3 id="infoModalTitle">Judul</h3>
+    <div id="infoModalBody" class="modal-body-text"></div>
+    <button type="button" id="infoModalBtn" class="btn-primary" style="margin-top:0;" onclick="tutupModalInfo()">Tutup</button>
   </div>
 </div>
 
@@ -1256,22 +1632,22 @@
 
     if (!pin) {
       msgEl.classList.remove('hidden');
-      msgEl.innerHTML = '<span class="radius-out">Masukkan ID Otorisasi terlebih dahulu.</span>';
-      return showAlert('Masukkan ID Otorisasi terlebih dahulu.', 'error');
+      msgEl.innerHTML = '<span class="radius-out">Masukkan Kode PIN / Token Admin terlebih dahulu.</span>';
+      return showAlert('Masukkan Kode PIN / Token Admin terlebih dahulu.', 'error');
     }
 
     btn.disabled = true;
-    btn.textContent = 'Memverifikasi ID Otorisasi...';
+    btn.textContent = 'Memverifikasi PIN / Token...';
     msgEl.classList.remove('hidden');
-    msgEl.innerHTML = '⏳ Memverifikasi ID Otorisasi ke server...';
+    msgEl.innerHTML = '⏳ Memverifikasi PIN / Token ke server...';
 
     panggilServer('getRekapAdmin', { bulanTahun: '', pinAdmin: pin })
       .then(res => {
         if (res.status === 'error') {
           adminUnlocked = false;
           adminPinVerified = '';
-          msgEl.innerHTML = '<span class="radius-out">' + escapeHtml(res.message || 'ID Otorisasi salah.') + '</span>';
-          return showAlert(res.message || 'ID Otorisasi salah.', 'error');
+          msgEl.innerHTML = '<span class="radius-out">' + escapeHtml(res.message || 'PIN / Token Admin salah.') + '</span>';
+          return showAlert(res.message || 'PIN / Token Admin salah.', 'error');
         }
 
         adminUnlocked = true;
@@ -1340,7 +1716,7 @@
 
     if (!adminUnlocked || !pin) {
       kunciPanelAdmin(false);
-      return showAlert('Silakan masukkan ID Otorisasi terlebih dahulu.', 'error');
+      return showAlert('Silakan masukkan PIN / Token Admin terlebih dahulu.', 'error');
     }
 
     box.innerHTML = '⏳ Memuat data...';
@@ -1365,7 +1741,7 @@
 
     if (!adminUnlocked || !pin) {
       kunciPanelAdmin(false);
-      return showAlert('Silakan masukkan ID Otorisasi terlebih dahulu.', 'error');
+      return showAlert('Silakan masukkan PIN / Token Admin terlebih dahulu.', 'error');
     }
 
     box.innerHTML = '⏳ Sedang memverifikasi PIN & membuat dokumen SPTJM PDF...';
@@ -1592,6 +1968,45 @@
     document.getElementById('absenSection').classList.add('hidden');
     document.getElementById('authSection').classList.remove('hidden');
   }
+
+  function bukaModalInfo(judul, badgeText, isiHtml, btnLabel) {
+    const modal = document.getElementById('infoModal');
+    document.getElementById('infoModalTitle').textContent = judul;
+    document.getElementById('infoModalBadge').textContent = badgeText;
+    document.getElementById('infoModalBody').innerHTML = isiHtml;
+    document.getElementById('infoModalBtn').textContent = btnLabel || 'Tutup';
+    modal.classList.remove('hidden');
+  }
+
+  function tutupModalInfo() {
+    document.getElementById('infoModal').classList.add('hidden');
+  }
+
+  function bukaLupaSandi() {
+    bukaModalInfo(
+      'Lupa Kata Sandi?',
+      'Informasi Login',
+      '<p style="margin:0 0 8px;">Masuk menggunakan <b>NIK/NIP</b>, <b>Jenis Pegawai</b>, dan kata sandi akun yang sudah diaktivasi.</p>' +
+      '<p style="margin:0;">Jika lupa kata sandi, hubungi <b>Admin Dinas PKO Kab. Sikka</b> untuk reset via menu <b>Reset Password User</b>.</p>',
+      'Mengerti'
+    );
+  }
+
+  function bukaPanduanAbsensi() {
+    bukaModalInfo(
+      'Panduan Absensi Online',
+      'Dinas PKO Kab. Sikka',
+      '<ol style="margin:0; padding-left:18px; text-align:left; line-height:1.6;">' +
+        '<li><b>Aktivasi Akun (1 kali):</b> Pilih tab <b>Aktivasi Akun</b>, lengkapi NIK/NIP, Nama, Unit Kerja, Jenis Pegawai, data Pimpinan, dan buat kata sandi minimal 8 karakter.</li>' +
+        '<li><b>Login Pegawai:</b> Masuk menggunakan NIK/NIP, Jenis Pegawai, dan kata sandi yang sudah diaktivasi.</li>' +
+        '<li><b>Cek GPS & Radius:</b> Gunakan HP dengan lokasi/GPS aktif agar akurasi akurat dan berada dalam radius unit kerja.</li>' +
+        '<li><b>Foto Selfie & Kirim:</b> Ambil foto selfie kamera langsung untuk status <b>Hadir</b>, lalu klik <b>Absen Masuk</b> atau <b>Absen Pulang</b>. Untuk <b>Izin / Sakit / Dinas Luar</b>, isi keterangan lalu klik <b>Lapor Absen</b>.</li>' +
+        '<li><b>Cek Status Kehadiran:</b> Gunakan tombol <b>Cek Status Kehadiran</b> untuk memantau riwayat absen berdasarkan rentang tanggal.</li>' +
+      '</ol>',
+      'Tutup Panduan'
+    );
+  }
+
 </script>
 </body>
 </html>
