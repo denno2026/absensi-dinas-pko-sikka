@@ -610,18 +610,23 @@
     <!-- FORM CEK STATUS ABSEN (HALAMAN LOGIN) -->
     <div id="formCekStatus" class="content hidden">
       <div class="section-intro">
-        Cek status absen berdasarkan <b>NIP/NIK</b> atau <b>Nama Lengkap</b> yang valid. 
+        Cek status absen berdasarkan <b>NIP/NIK</b> atau <b>Nama Lengkap</b> yang valid. Data dibaca langsung dari <code>Log_Absensi</code>.
       </div>
       <div class="form-group">
         <label>NIP / NIK atau Nama Lengkap</label>
         <input type="text" id="cekQuery" placeholder="Contoh: 199110262024211020 atau Nama Lengkap">
       </div>
       <div class="form-group">
-        <label>Filter Tanggal / Bulan / Tahun (Opsional)</label>
-        <div class="filter-grid">
-          <input type="text" id="cekTanggal" inputmode="numeric" maxlength="2" oninput="filterAngka(this, 2)" placeholder="Tgl (01-31)">
-          <input type="text" id="cekBulan" inputmode="numeric" maxlength="2" oninput="filterAngka(this, 2)" placeholder="Bln (01-12)">
-          <input type="text" id="cekTahun" inputmode="numeric" maxlength="4" oninput="filterAngka(this, 4)" placeholder="Thn (2026)">
+        <label>Rentang Tanggal (Opsional)</label>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <small style="display:block; color:#64748b; margin-bottom:4px;">Dari Tanggal</small>
+            <input type="date" id="cekTglMulai">
+          </div>
+          <div>
+            <small style="display:block; color:#64748b; margin-bottom:4px;">Sampai Tanggal</small>
+            <input type="date" id="cekTglAkhir">
+          </div>
         </div>
       </div>
       <button type="button" class="btn-primary" id="btnCekStatus" onclick="muatCekStatusAbsen()">🔍 Cek Status Absen</button>
@@ -771,6 +776,49 @@
       .replace(/"/g, '&quot;');
   }
 
+  function formatTanggalSingkat(val) {
+    const s = String(val || '').trim();
+    if (!s || s === '-') return '-';
+
+    // Cocokkan YYYY-MM-DD
+    let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return m[3] + '/' + m[2] + '/' + m[1];
+
+    // Cocokkan DD-MM-YYYY atau DD/MM/YYYY
+    m = s.match(/^(\d{2})[-/](\d{2})[-/](\d{4})/);
+    if (m) return m[1] + '/' + m[2] + '/' + m[3];
+
+    const d = new Date(s);
+    if (!isNaN(d.getTime()) && d.getFullYear() > 1900) {
+      return d.toLocaleDateString('id-ID', {
+        timeZone: 'Asia/Makassar',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+    }
+    return s;
+  }
+
+  function formatJamSingkat(val) {
+    const s = String(val || '').trim();
+    if (!s || s === '-' || (s.toLowerCase().includes('1899') && !/\d{1,2}:\d{2}/.test(s))) {
+      return '-';
+    }
+    // Ambil HH:MM saja (tanpa detik, 1899, dan tanpa GMT/zona waktu)
+    const m = s.match(/(\d{1,2}:\d{2})(?::\d{2})?/);
+    return m ? m[1] : '-';
+  }
+
+  function formatTanggalDanJam(tanggalVal, jamVal) {
+    const jam = formatJamSingkat(jamVal);
+    const tgl = formatTanggalSingkat(tanggalVal);
+
+    if (jam === '-') return '-';
+    if (tgl === '-') return jam;
+    return tgl + ' • ' + jam;
+  }
+
   function updateJamWita() {
     const el = document.getElementById('jamWita');
     if (!el) return;
@@ -830,17 +878,19 @@
     logout();
     switchTab('cek');
     document.getElementById('cekQuery').value = nikUser;
-    document.getElementById('cekTanggal').value = '';
-    document.getElementById('cekBulan').value = '';
-    document.getElementById('cekTahun').value = '';
+
+    const now = new Date();
+    const ymd = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Makassar' });
+    const awalBulan = ymd.slice(0, 7) + '-01';
+    document.getElementById('cekTglMulai').value = awalBulan;
+    document.getElementById('cekTglAkhir').value = ymd;
     muatCekStatusAbsen();
   }
 
   function muatCekStatusAbsen() {
     const query = document.getElementById('cekQuery').value.trim();
-    const tanggal = document.getElementById('cekTanggal').value.trim();
-    const bulan = document.getElementById('cekBulan').value.trim();
-    const tahun = document.getElementById('cekTahun').value.trim();
+    const tglMulai = document.getElementById('cekTglMulai').value;
+    const tglAkhir = document.getElementById('cekTglAkhir').value;
 
     const infoEl = document.getElementById('cekStatusInfo');
     const wrapEl = document.getElementById('cekStatusTableWrap');
@@ -853,11 +903,17 @@
       return showAlert('Masukkan NIP/NIK atau Nama Lengkap yang valid.', 'error');
     }
 
+    if (tglMulai && tglAkhir && tglMulai > tglAkhir) {
+      wrapEl.classList.add('hidden');
+      infoEl.innerHTML = '<span class="radius-out">Tanggal mulai tidak boleh lebih besar dari tanggal akhir.</span>';
+      return showAlert('Periksa kembali rentang tanggal.', 'error');
+    }
+
     btnEl.disabled = true;
     btnEl.textContent = 'Memuat Riwayat...';
     infoEl.innerHTML = '⏳ Memuat riwayat absen langsung dari <code>Log_Absensi</code>...';
 
-    panggilServer('cekStatusAbsen', { query, tanggal, bulan, tahun })
+    panggilServer('cekStatusAbsen', { query, tanggal: '', bulan: '', tahun: '' })
       .then(res => {
         if (res.status !== 'success') {
           wrapEl.classList.add('hidden');
@@ -865,8 +921,27 @@
           return showAlert(res.message || 'Pengecekan gagal.', 'error');
         }
 
-        const rows = Array.isArray(res.data) ? res.data : [];
-        const filterLabel = [tanggal, bulan, tahun].filter(Boolean).join('-') || 'Semua Periode';
+        let rows = Array.isArray(res.data) ? res.data : [];
+
+        if (tglMulai || tglAkhir) {
+          rows = rows.filter(item => {
+            const rawTgl = String(item.tanggal || item.tgl || '').trim();
+            if (!rawTgl) return true;
+            const parts = rawTgl.split(/[-/]/);
+            let iso = rawTgl;
+            if (parts.length === 3 && parts[0].length === 2) {
+              iso = parts[2] + '-' + parts[1] + '-' + parts[0];
+            }
+            if (tglMulai && iso < tglMulai) return false;
+            if (tglAkhir && iso > tglAkhir) return false;
+            return true;
+          });
+        }
+
+        const filterLabel = (tglMulai || tglAkhir)
+          ? (tglMulai || 'Awal') + ' s/d ' + (tglAkhir || 'Sekarang')
+          : 'Semua Periode';
+
         infoEl.innerHTML = '<b>Hasil:</b> ' + rows.length + ' baris • <b>Filter:</b> ' + escapeHtml(filterLabel);
 
         if (rows.length === 0) {
@@ -875,15 +950,21 @@
           return;
         }
 
-        tbodyEl.innerHTML = rows.map((item, idx) => (
-          '<tr>' +
-            '<td>' + (idx + 1) + '</td>' +
-            '<td>' + escapeHtml(item.namaPerson || item.nama || '-') + '</td>' +
-            '<td>' + escapeHtml(item.nikNip || item.nik || '-') + '</td>' +
-            '<td>' + escapeHtml(item.jamMasuk || item.masuk || '-') + '</td>' +
-            '<td>' + escapeHtml(item.jamPulang || item.pulang || '-') + '</td>' +
-          '</tr>'
-        )).join('');
+        tbodyEl.innerHTML = rows.map((item, idx) => {
+          const tglRow = item.tanggal || item.tgl || '';
+          const masukTampil = formatTanggalDanJam(tglRow, item.jamMasuk || item.masuk);
+          const pulangTampil = formatTanggalDanJam(tglRow, item.jamPulang || item.pulang);
+
+          return (
+            '<tr>' +
+              '<td>' + (idx + 1) + '</td>' +
+              '<td>' + escapeHtml(item.namaPerson || item.nama || '-') + '</td>' +
+              '<td>' + escapeHtml(item.nikNip || item.nik || '-') + '</td>' +
+              '<td>' + escapeHtml(masukTampil) + '</td>' +
+              '<td>' + escapeHtml(pulangTampil) + '</td>' +
+            '</tr>'
+          );
+        }).join('');
         wrapEl.classList.remove('hidden');
       })
       .catch(() => {
@@ -1180,7 +1261,7 @@
           html += '- Belum ada data absen.';
         } else {
           res.logsTerbaru.slice(0, 10).forEach(l => {
-            html += '• ' + escapeHtml(l.tanggal) + ' | ' + escapeHtml(l.nama) + ' (' + escapeHtml(l.unit) + ') — ' + escapeHtml(l.status) + ' [' + escapeHtml(l.masuk) + '/' + escapeHtml(l.pulang) + ']<br>';
+            html += '• ' + escapeHtml(l.tanggal) + ' | ' + escapeHtml(l.nama) + ' (' + escapeHtml(l.unit) + ') — ' + escapeHtml(l.status) + ' [' + escapeHtml(formatJamSingkat(l.masuk)) + '/' + escapeHtml(formatJamSingkat(l.pulang)) + ']<br>';
           });
         }
         box.innerHTML = html;
@@ -1426,4 +1507,3 @@
 </script>
 </body>
 </html>
-
