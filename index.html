@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Absensi Online Dinas PKO Kab. Sikka</title>
+  <title>SIHADIR PKO | Dinas PKO Kabupaten Sikka</title>
   <style>
     :root {
       --navy: #0f3d68;
@@ -153,9 +153,30 @@
     }
 
     .hero-app-sub {
-      margin: 4px 0 14px;
+      margin: 6px 0 14px;
       font-size: 13px;
+      line-height: 1.48;
       color: rgba(255, 255, 255, 0.88);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-sub-line {
+      display: block;
+    }
+
+    .hero-app-units {
+      display: block;
+      font-weight: 600;
+      color: #e0f2fe;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 380px) {
+      .hero-app-units {
+        white-space: normal;
+      }
     }
 
     .jam-wita {
@@ -779,8 +800,11 @@
           <h1 class="hero-instansi">Dinas Pendidikan<br>Kepemudaan &amp; Olahraga</h1>
           <div class="hero-kab">Kabupaten Sikka</div>
 
-          <div class="hero-app-title">SIHADIR DINAS PKO KAB. SIKKA</div>
-          <div class="hero-app-sub">Sistem Informasi Kehadiran Aparatur dan Pendidik • PAUD • SD • SMP • Dinas</div>
+          <div class="hero-app-title">SIHADIR DINAS PKO KAB SIKKA</div>
+          <div class="hero-app-sub">
+            <span class="hero-sub-line">Sistem Informasi Kehadiran Aparatur dan Pendidik</span>
+            <span class="hero-app-units">PAUD &bull; SD &bull; SMP &bull; Dinas PKO</span>
+          </div>
 
           <div class="jam-wita" id="jamWita">Memuat waktu WITA...</div>
         </div>
@@ -1050,8 +1074,8 @@
         <span class="logo-fallback" style="font-size:8px;">KAB.<br>SIKKA</span>
       </div>
       <div>
-        <h2>E-ABSENSI DINAS PKO</h2>
-        <p>Pemerintah Kabupaten Sikka</p>
+        <h2>SIHADIR PKO</h2>
+        <p>Sistem Informasi Kehadiran Aparatur dan Pendidik • Kab. Sikka</p>
       </div>
     </div>
 
@@ -1171,11 +1195,9 @@
     const s = String(val || '').trim();
     if (!s || s === '-') return '-';
 
-    // Cocokkan YYYY-MM-DD
     let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (m) return m[3] + '/' + m[2] + '/' + m[1];
 
-    // Cocokkan DD-MM-YYYY atau DD/MM/YYYY
     m = s.match(/^(\d{2})[-/](\d{2})[-/](\d{4})/);
     if (m) return m[1] + '/' + m[2] + '/' + m[3];
 
@@ -1196,7 +1218,6 @@
     if (!s || s === '-' || (s.toLowerCase().includes('1899') && !/\d{1,2}:\d{2}/.test(s))) {
       return '-';
     }
-    // Ambil HH:MM saja (tanpa detik, 1899, dan tanpa GMT/zona waktu)
     const m = s.match(/(\d{1,2}:\d{2})(?::\d{2})?/);
     return m ? m[1] : '-';
   }
@@ -1995,7 +2016,7 @@
   function bukaPanduanAbsensi() {
     bukaModalInfo(
       'Panduan Absensi Online',
-      'Dinas PKO Kab. Sikka',
+      'SIHADIR PKO • Kab. Sikka',
       '<ol style="margin:0; padding-left:18px; text-align:left; line-height:1.6;">' +
         '<li><b>Aktivasi Akun (1 kali):</b> Pilih tab <b>Aktivasi Akun</b>, lengkapi NIK/NIP, Nama, Unit Kerja, Jenis Pegawai, data Pimpinan, dan buat kata sandi minimal 8 karakter.</li>' +
         '<li><b>Login Pegawai:</b> Masuk menggunakan NIK/NIP, Jenis Pegawai, dan kata sandi yang sudah diaktivasi.</li>' +
@@ -2006,7 +2027,9 @@
       'Tutup Panduan'
     );
   }
-
 </script>
 </body>
 </html>
+```[cite: 15]
+
+Setelah Anda *commit* ke *repository* GitHub Pages, cek satu kali di tampilan HP sempit untuk memastikan baris **PAUD • SD • SMP • Dinas PKO** tetap pas tanpa *overflow* horizontal.
