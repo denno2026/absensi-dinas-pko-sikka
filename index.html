@@ -654,14 +654,14 @@
     <!-- FORM ADMIN -->
     <div id="formAdmin" class="content hidden">
       <div class="section-intro">
-        Panel khusus Admin Dinas PKO. Masukkan <b>PIN / Token Admin</b> terlebih dahulu untuk membuka menu periode, rekap, SPTJM, dan monitoring.
+        Panel khusus Admin Dinas PKO. Masukkan <b>ID Otorisasi</b> terlebih dahulu untuk membuka menu periode, rekap, SPTJM, dan monitoring.
       </div>
 
       <!-- BLOK KUNCI PIN / TOKEN ADMIN -->
       <div id="adminLockBox">
         <div class="form-group">
-          <label>Kode PIN / Token Admin</label>
-          <input type="password" id="adminPin" placeholder="Masukkan PIN / Token Admin" onkeydown="if(event.key==='Enter') bukaAksesAdmin()">
+          <label>ID Otorisasi</label>
+          <input type="password" id="adminPin" placeholder="ID Otorisasi" onkeydown="if(event.key==='Enter') bukaAksesAdmin()">
         </div>
         <button type="button" class="btn-primary" id="btnBukaAdmin" onclick="bukaAksesAdmin()">🔓 Buka Panel Admin</button>
         <div id="adminLockMsg" class="status-box hidden" style="margin-top:12px;"></div>
@@ -1256,22 +1256,22 @@
 
     if (!pin) {
       msgEl.classList.remove('hidden');
-      msgEl.innerHTML = '<span class="radius-out">Masukkan Kode PIN / Token Admin terlebih dahulu.</span>';
-      return showAlert('Masukkan Kode PIN / Token Admin terlebih dahulu.', 'error');
+      msgEl.innerHTML = '<span class="radius-out">Masukkan ID Otorisasi terlebih dahulu.</span>';
+      return showAlert('Masukkan ID Otorisasi terlebih dahulu.', 'error');
     }
 
     btn.disabled = true;
-    btn.textContent = 'Memverifikasi PIN / Token...';
+    btn.textContent = 'Memverifikasi ID Otorisasi...';
     msgEl.classList.remove('hidden');
-    msgEl.innerHTML = '⏳ Memverifikasi PIN / Token ke server...';
+    msgEl.innerHTML = '⏳ Memverifikasi ID Otorisasi ke server...';
 
     panggilServer('getRekapAdmin', { bulanTahun: '', pinAdmin: pin })
       .then(res => {
         if (res.status === 'error') {
           adminUnlocked = false;
           adminPinVerified = '';
-          msgEl.innerHTML = '<span class="radius-out">' + escapeHtml(res.message || 'PIN / Token Admin salah.') + '</span>';
-          return showAlert(res.message || 'PIN / Token Admin salah.', 'error');
+          msgEl.innerHTML = '<span class="radius-out">' + escapeHtml(res.message || 'ID Otorisasi salah.') + '</span>';
+          return showAlert(res.message || 'ID Otorisasi salah.', 'error');
         }
 
         adminUnlocked = true;
@@ -1340,7 +1340,7 @@
 
     if (!adminUnlocked || !pin) {
       kunciPanelAdmin(false);
-      return showAlert('Silakan masukkan PIN / Token Admin terlebih dahulu.', 'error');
+      return showAlert('Silakan masukkan ID Otorisasi terlebih dahulu.', 'error');
     }
 
     box.innerHTML = '⏳ Memuat data...';
@@ -1365,7 +1365,7 @@
 
     if (!adminUnlocked || !pin) {
       kunciPanelAdmin(false);
-      return showAlert('Silakan masukkan PIN / Token Admin terlebih dahulu.', 'error');
+      return showAlert('Silakan masukkan ID Otorisasi terlebih dahulu.', 'error');
     }
 
     box.innerHTML = '⏳ Sedang memverifikasi PIN & membuat dokumen SPTJM PDF...';
