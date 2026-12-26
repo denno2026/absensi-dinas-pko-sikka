@@ -654,23 +654,38 @@
     <!-- FORM ADMIN -->
     <div id="formAdmin" class="content hidden">
       <div class="section-intro">
-        Panel khusus Admin Dinas PKO untuk pantauan rekap kehadiran dan pembuatan <b>SPTJM</b> (format <code>MM-YYYY</code>, contoh: <code>12-2026</code>).
+        Panel khusus Admin Dinas PKO. Masukkan <b>PIN / Token Admin</b> terlebih dahulu untuk membuka menu periode, rekap, SPTJM, dan monitoring.
       </div>
-      <div class="form-group">
-        <label>Kode PIN Admin</label>
-        <input type="password" id="adminPin" placeholder="Masukkan PIN Admin">
-      </div>
-      <div class="form-group">
-        <label>Periode Bulan-Tahun</label>
-        <input type="text" id="adminBulan" placeholder="Contoh: 12-2026 (kosongkan = bulan ini)">
-      </div>
-      <button type="button" class="btn-primary" onclick="muatDataAdmin()">📊 Muat Rekap & Arsip SPTJM</button>
-      <button type="button" class="btn-warning" onclick="prosesSPTJMWeb()">📄 Generate SPTJM Periode Ini</button>
-      <a class="btn-warning" href="./monitoring.html" style="display:block; text-align:center; text-decoration:none; padding:13px 14px; border-radius:11px; font-size:14.5px; font-weight:700; margin-top:8px;">📊 Dashboard Monitoring Pimpinan</a>
 
-      <div id="adminHasil" class="status-box" style="margin-top:14px;">
-        Masukkan <b>Kode PIN Admin</b> lalu klik <b>Muat Rekap & Arsip SPTJM</b>.
+      <!-- BLOK KUNCI PIN / TOKEN ADMIN -->
+      <div id="adminLockBox">
+        <div class="form-group">
+          <label>Kode PIN / Token Admin</label>
+          <input type="password" id="adminPin" placeholder="Masukkan PIN / Token Admin" onkeydown="if(event.key==='Enter') bukaAksesAdmin()">
+        </div>
+        <button type="button" class="btn-primary" id="btnBukaAdmin" onclick="bukaAksesAdmin()">🔓 Buka Panel Admin</button>
+        <div id="adminLockMsg" class="status-box hidden" style="margin-top:12px;"></div>
       </div>
+
+      <!-- MENU RAHASIA ADMIN (TERSEMBUNYI SEBELUM PIN/TOKEN BENAR) -->
+      <div id="adminPanelUnlocked" class="hidden">
+        <div class="status-box" style="background:#dcfce7; border-color:#bbf7d0; color:#166534; font-weight:600;">
+          ✅ Akses Admin terbuka. Silakan pilih periode atau menu di bawah ini.
+        </div>
+        <div class="form-group">
+          <label>Periode Bulan-Tahun</label>
+          <input type="text" id="adminBulan" placeholder="Contoh: 12-2026 (kosongkan = bulan ini)">
+        </div>
+        <button type="button" class="btn-primary" onclick="muatDataAdmin()">📊 Muat Rekap & Arsip SPTJM</button>
+        <button type="button" class="btn-warning" onclick="prosesSPTJMWeb()">📄 Generate SPTJM Periode Ini</button>
+        <a class="btn-warning" href="./monitoring.html" style="display:block; text-align:center; text-decoration:none; padding:13px 14px; border-radius:11px; font-size:14.5px; font-weight:700; margin-top:8px;">📊 Dashboard Monitoring Pimpinan</a>
+
+        <div id="adminHasil" class="status-box" style="margin-top:14px;">
+          Pilih periode lalu klik <b>Muat Rekap & Arsip SPTJM</b> atau <b>Generate SPTJM Periode Ini</b>.
+        </div>
+        <button type="button" class="btn-danger" style="margin-top:10px;" onclick="kunciPanelAdmin()">🔒 Kunci Kembali Panel Admin</button>
+      </div>
+
       <div class="auth-footer">Akses terbatas Admin Dinas PKO Kab. Sikka</div>
     </div>
   </div>
@@ -870,6 +885,7 @@
     document.getElementById('formCekStatus').classList.toggle('hidden', tab !== 'cek');
     document.getElementById('formAdmin').classList.toggle('hidden', tab !== 'admin');
     if (tab === 'reg') muatDaftarUnitReg();
+    if (tab !== 'admin') kunciPanelAdmin(false);
   }
 
   function bukaCekStatusSaya() {
@@ -1229,16 +1245,105 @@
     evaluasiTombolAbsen();
   }
 
+  let adminUnlocked = false;
+  let adminPinVerified = '';
+
+  function bukaAksesAdmin() {
+    const pinInput = document.getElementById('adminPin');
+    const pin = pinInput.value.trim();
+    const btn = document.getElementById('btnBukaAdmin');
+    const msgEl = document.getElementById('adminLockMsg');
+
+    if (!pin) {
+      msgEl.classList.remove('hidden');
+      msgEl.innerHTML = '<span class="radius-out">Masukkan Kode PIN / Token Admin terlebih dahulu.</span>';
+      return showAlert('Masukkan Kode PIN / Token Admin terlebih dahulu.', 'error');
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Memverifikasi PIN / Token...';
+    msgEl.classList.remove('hidden');
+    msgEl.innerHTML = '⏳ Memverifikasi PIN / Token ke server...';
+
+    panggilServer('getRekapAdmin', { bulanTahun: '', pinAdmin: pin })
+      .then(res => {
+        if (res.status === 'error') {
+          adminUnlocked = false;
+          adminPinVerified = '';
+          msgEl.innerHTML = '<span class="radius-out">' + escapeHtml(res.message || 'PIN / Token Admin salah.') + '</span>';
+          return showAlert(res.message || 'PIN / Token Admin salah.', 'error');
+        }
+
+        adminUnlocked = true;
+        adminPinVerified = pin;
+        msgEl.classList.add('hidden');
+        document.getElementById('adminLockBox').classList.add('hidden');
+        document.getElementById('adminPanelUnlocked').classList.remove('hidden');
+        document.getElementById('alertBox').style.display = 'none';
+        renderHasilAdmin(res);
+      })
+      .catch(() => {
+        msgEl.innerHTML = '<span class="radius-out">Gagal menghubungi server verifikasi Admin.</span>';
+        showAlert('Gagal menghubungi server verifikasi Admin.', 'error');
+      })
+      .finally(() => {
+        btn.disabled = false;
+        btn.textContent = '🔓 Buka Panel Admin';
+      });
+  }
+
+  function kunciPanelAdmin(clearInput = true) {
+    adminUnlocked = false;
+    adminPinVerified = '';
+    const lockBox = document.getElementById('adminLockBox');
+    const panelUnlocked = document.getElementById('adminPanelUnlocked');
+    const msgEl = document.getElementById('adminLockMsg');
+    if (lockBox) lockBox.classList.remove('hidden');
+    if (panelUnlocked) panelUnlocked.classList.add('hidden');
+    if (msgEl) {
+      msgEl.classList.add('hidden');
+      msgEl.innerHTML = '';
+    }
+    if (clearInput) {
+      const pinInput = document.getElementById('adminPin');
+      if (pinInput) pinInput.value = '';
+    }
+  }
+
+  function renderHasilAdmin(res) {
+    const box = document.getElementById('adminHasil');
+    if (!box) return;
+    let html = '<b>Periode:</b> ' + escapeHtml(res.bulan) + ' • <b>Total Log:</b> ' + escapeHtml(res.totalLogBulanIni) + '<br><br>';
+    html += '<b>Arsip SPTJM:</b><br>';
+    if (!res.arsipSptjm || res.arsipSptjm.length === 0) {
+      html += '- Belum ada SPTJM digenerate.<br>';
+    } else {
+      res.arsipSptjm.forEach(a => {
+        html += '• ' + escapeHtml(a.unit) + ' (' + escapeHtml(a.jenjang) + ') — <a href="' + escapeHtml(a.link) + '" target="_blank">Buka PDF</a><br>';
+      });
+    }
+    html += '<br><b>Absen Terbaru:</b><br>';
+    if (!res.logsTerbaru || res.logsTerbaru.length === 0) {
+      html += '- Belum ada data absen.';
+    } else {
+      res.logsTerbaru.slice(0, 10).forEach(l => {
+        html += '• ' + escapeHtml(l.tanggal) + ' | ' + escapeHtml(l.nama) + ' (' + escapeHtml(l.unit) + ') — ' + escapeHtml(l.status) + ' [' + escapeHtml(formatJamSingkat(l.masuk)) + '/' + escapeHtml(formatJamSingkat(l.pulang)) + ']<br>';
+      });
+    }
+    box.innerHTML = html;
+  }
+
   function muatDataAdmin() {
-    const pin = document.getElementById('adminPin').value.trim();
+    const pin = adminPinVerified || document.getElementById('adminPin').value.trim();
     const bulan = document.getElementById('adminBulan').value.trim();
     const box = document.getElementById('adminHasil');
 
-    if (!pin) {
-      return showAlert('Masukkan Kode PIN Admin terlebih dahulu.', 'error');
+    if (!adminUnlocked || !pin) {
+      kunciPanelAdmin(false);
+      return showAlert('Silakan masukkan PIN / Token Admin terlebih dahulu.', 'error');
     }
 
-    box.innerHTML = '⏳ Memeriksa PIN & memuat data...';
+    box.innerHTML = '⏳ Memuat data...';
 
     panggilServer('getRekapAdmin', { bulanTahun: bulan, pinAdmin: pin })
       .then(res => {
@@ -1246,25 +1351,7 @@
           box.innerHTML = '<span class="radius-out">' + escapeHtml(res.message) + '</span>';
           return showAlert(res.message, 'error');
         }
-
-        let html = '<b>Periode:</b> ' + escapeHtml(res.bulan) + ' • <b>Total Log:</b> ' + escapeHtml(res.totalLogBulanIni) + '<br><br>';
-        html += '<b>Arsip SPTJM:</b><br>';
-        if (res.arsipSptjm.length === 0) {
-          html += '- Belum ada SPTJM digenerate.<br>';
-        } else {
-          res.arsipSptjm.forEach(a => {
-            html += '• ' + escapeHtml(a.unit) + ' (' + escapeHtml(a.jenjang) + ') — <a href="' + escapeHtml(a.link) + '" target="_blank">Buka PDF</a><br>';
-          });
-        }
-        html += '<br><b>Absen Terbaru:</b><br>';
-        if (res.logsTerbaru.length === 0) {
-          html += '- Belum ada data absen.';
-        } else {
-          res.logsTerbaru.slice(0, 10).forEach(l => {
-            html += '• ' + escapeHtml(l.tanggal) + ' | ' + escapeHtml(l.nama) + ' (' + escapeHtml(l.unit) + ') — ' + escapeHtml(l.status) + ' [' + escapeHtml(formatJamSingkat(l.masuk)) + '/' + escapeHtml(formatJamSingkat(l.pulang)) + ']<br>';
-          });
-        }
-        box.innerHTML = html;
+        renderHasilAdmin(res);
       })
       .catch(() => {
         box.innerHTML = '<span class="radius-out">Gagal memuat data admin.</span>';
@@ -1272,12 +1359,13 @@
   }
 
   function prosesSPTJMWeb() {
-    const pin = document.getElementById('adminPin').value.trim();
+    const pin = adminPinVerified || document.getElementById('adminPin').value.trim();
     const bulan = document.getElementById('adminBulan').value.trim();
     const box = document.getElementById('adminHasil');
 
-    if (!pin) {
-      return showAlert('Masukkan Kode PIN Admin terlebih dahulu.', 'error');
+    if (!adminUnlocked || !pin) {
+      kunciPanelAdmin(false);
+      return showAlert('Silakan masukkan PIN / Token Admin terlebih dahulu.', 'error');
     }
 
     box.innerHTML = '⏳ Sedang memverifikasi PIN & membuat dokumen SPTJM PDF...';
